@@ -1,0 +1,119 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  ogImage = SITE.ogImage,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
+const ogImageUrl = new URL(ogImage, SITE.url);
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={SITE.keywords.join(', ')} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="icon" type="image/png" href="/images/mmj.png" />
+
+    <!-- Open Graph / Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+
+    <!-- Editorial Google Fonts: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash; default is Light Mode unless user toggled Dark -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
+    <script is:inline define:vars={{ gaId: SITE.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Global lightweight helper for copy-to-clipboard buttons (email, BibTeX, formal bio) -->
+    <script>
+      document.addEventListener('click', async (event) => {
+        const target = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-text], [data-copy-email]');
+        if (!target) return;
+
+        let text = target.dataset.copyText ?? '';
+        if (target.dataset.copyEmail !== undefined) {
+          const user = target.dataset.emailUser ?? '';
+          const domain = target.dataset.emailDomain ?? '';
+          text = `${user}@${domain}`;
+        }
+        if (!text) return;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          const labelEl = target.querySelector('[data-copy-label]');
+          const original = labelEl?.textContent ?? '';
+          if (labelEl) {
+            labelEl.textContent = target.dataset.copiedLabel || 'Copied!';
+          }
+          target.classList.add('is-copied');
+          window.setTimeout(() => {
+            if (labelEl && original) labelEl.textContent = original;
+            target.classList.remove('is-copied');
+          }, 1900);
+        } catch {
+          // Fallback if clipboard API is unavailable
+        }
+      });
+    </script>
+  </body>
+</html>

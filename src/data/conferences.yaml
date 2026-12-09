@@ -1,0 +1,61 @@
+- id: spie-2026-vit-shwfs
+  date: "2026-06-15"
+  displayDate: "Jun 2026"
+  year: 2026
+  format: "Poster"
+  title: "Performance of attention-based deep-learning models in Shack-Hartmann wavefront sensor measurements"
+  event: "SPIE Astronomical Telescopes + Instrumentation — Adaptive Optics Systems X"
+  location: "Copenhagen, Denmark"
+  affiliation: "SOKENDAI / NAOJ"
+  notes: "Benchmarked a custom Vision Transformer (RoPE, register tokens, cross-attention decoder) against U-Net and MAP linear reconstructors on 3.5M Subaru-pupil simulation pairs."
+  links:
+    - label: "Proceedings (DOI)"
+      url: "https://doi.org/10.1117/12.3101171"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-vit-shwfs"
+
+- id: spie-2026-tardys-frontend
+  date: "2026-06-15"
+  displayDate: "Jun 2026"
+  year: 2026
+  format: "Poster"
+  title: "Optical and opto-mechanical design of the TAO AIUC high resolution Y-band spectrograph front-end"
+  event: "SPIE Astronomical Telescopes + Instrumentation — Adaptive Optics Systems X"
+  location: "Copenhagen, Denmark"
+  affiliation: "SOKENDAI / NAOJ / UC Chile (AIUC)"
+  notes: "Presented the folded optical layout, finite-element mechanical interface for TAO’s lower bent-Cassegrain focus, 64-actuator AO simulations, and lab prototype."
+  links:
+    - label: "View Poster"
+      url: "https://www.spiedigitallibrary.org/Proceedings/ViewPoster?urlId=10.1117%2F12.3104617"
+    - label: "Proceedings (DOI)"
+      url: "https://doi.org/10.1117/12.3104617"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-tardys-frontend"
+
+- id: astroinst-2025-tardys
+  date: "2025-11-10"
+  displayDate: "Nov 2025"
+  year: 2025
+  format: "Oral"
+  title: "The telescope interface for the Tao-Aiuc high Resolution Y-band Spectrograph (TARdYS)"
+  event: "Optical & Infrared Astronomical Instrumentation Workshop 2025 (可視赤外線観測装置技術ワークショップ 2025)"
+  location: "Kyoto Sangyo University, Kyoto, Japan"
+  affiliation: "SOKENDAI"
+  notes: "Contributed oral talk (Session: Instruments & Projects III, Talk #12) covering the opto-mechanical design and AO fiber-coupling laboratory bench for TARdYS."
+  links:
+    - label: "Workshop Program"
+      url: "https://subarutelescope.org/staff/ono/astroinst2025/"
+
+- id: chile-japan-forum-2025-tardys
+  date: "2025-09-30"
+  displayDate: "Sep 2025"
+  year: 2025
+  format: "Oral"
+  title: "TARdYS exoplanet hunter: current status"
+  event: "Chile–Japan Academic Forum 2025 — Workshop 1: Astronomy & Astronomical Instrumentation"
+  location: "Kyoto University, Kyoto, Japan"
+  affiliation: "UC Chile (AIUC) / SOKENDAI"
+  notes: "Oral presentation in Session 4 highlighting Chile–Japan instrument collaboration between AIUC and the University of Tokyo Atacama Observatory (TAO)."
+  links:
+    - label: "Forum Program"
+      url: "https://eventos.cmm.uchile.cl/chilejapanforum2025/program/w1/index.html"

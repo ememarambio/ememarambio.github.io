@@ -1,0 +1,308 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" id="nav-brand" aria-label={`${SITE.name} — Home`}>
+      <img src="/images/mmj.png" alt="" width="32" height="32" class="brand__mark" />
+      <span class="brand__text">
+        <span class="brand__name">{SITE.name}</span>
+        <span class="brand__domain">{SITE.domain}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <ul class="site-nav__list">
+        {SITE.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['site-nav__link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn"
+        aria-label="Toggle dark mode"
+        title="Switch between light and observatory dark mode"
+      >
+        <span class="theme-icon theme-icon--moon"><Icon name="moon" size={17} /></span>
+        <span class="theme-icon theme-icon--sun"><Icon name="sun" size={17} /></span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="icon-btn mobile-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-icon menu-icon--open"><Icon name="menu" size={19} /></span>
+        <span class="menu-icon menu-icon--close"><Icon name="close" size={19} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="container">
+      <ul class="mobile-nav__list">
+        {SITE.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['mobile-nav__link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-width: 0;
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--duration-fast) var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    transform: scale(1.05);
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand__name {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.015em;
+  }
+
+  .brand__domain {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.78rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+  }
+
+  .site-nav__link:hover {
+    color: var(--text);
+    background: var(--bg-subtle);
+  }
+
+  .site-nav__link.is-active {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .site-nav__link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0.78rem;
+    right: 0.78rem;
+    bottom: 0.14rem;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--duration-fast) var(--ease);
+  }
+
+  .icon-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--bg-subtle);
+  }
+
+  .theme-icon--sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon--moon {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon--sun {
+    display: inline-flex;
+  }
+
+  .mobile-toggle {
+    display: none;
+  }
+
+  .menu-icon--close {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded='true'] .menu-icon--open {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded='true'] .menu-icon--close {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding-block: 0.75rem 1.15rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav__link {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .mobile-nav__link:hover,
+  .mobile-nav__link.is-active {
+    background: var(--bg-subtle);
+    color: var(--text);
+  }
+
+  .mobile-nav__link.is-active {
+    font-weight: 600;
+    border-left: 2.5px solid var(--accent);
+  }
+
+  @media (max-width: 820px) {
+    .site-nav {
+      display: none;
+    }
+    .mobile-toggle {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    themeBtn.setAttribute(
+      'aria-label',
+      next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+  });
+
+  const menuBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  menuBtn?.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!expanded));
+    if (mobileNav) mobileNav.hidden = expanded;
+  });
+</script>

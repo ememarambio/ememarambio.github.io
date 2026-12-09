@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConferenceRow from '../components/ConferenceRow.astro';
+import { SITE } from '../data/site';
+
+const conferences = (await getCollection('conferences')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const formats = Array.from(new Set(conferences.map((c) => c.data.format)));
+---
+
+<BaseLayout
+  title={`Conferences & Talks — ${SITE.name}`}
+  description="International conferences, oral presentations, posters, and instrumentation workshops presented by Matías Marambio-Jiménez."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="eyebrow">Presentations</span>
+        <h1>Conferences, Talks &amp; Posters</h1>
+        <p class="page-hero__lead">
+          Selected talks, posters, and instrumentation workshop presentations across
+          international adaptive optics and astronomy forums in Europe, Japan, and Chile.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="Filter presentations by format">
+          <button type="button" class="filter-pill" data-conf-filter="all" aria-pressed="true" id="filter-conf-all">
+            All ({conferences.length})
+          </button>
+          {formats.map((format) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-conf-filter={format.toLowerCase()}
+              aria-pressed="false"
+              id={`filter-conf-${format.toLowerCase()}`}
+            >
+              {format}
+            </button>
+          ))}
+        </div>
+        <span class="filter-count" id="conf-filter-count">
+          Showing {conferences.length} of {conferences.length}
+        </span>
+      </div>
+
+      <div class="conf-list">
+        {conferences.map((conf) => (
+          <ConferenceRow entry={conf} filterable={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .conf-list {
+    border-top: 1px solid var(--border);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-conf-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-filter-item="conferences"]');
+  const counter = document.getElementById('conf-filter-count');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.confFilter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let visible = 0;
+      items.forEach((item) => {
+        const match = value === 'all' || item.dataset.format === value;
+        item.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+
+      if (counter) {
+        counter.textContent = `Showing ${visible} of ${items.length}`;
+      }
+    });
+  });
+</script>

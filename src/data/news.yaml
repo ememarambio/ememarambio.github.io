@@ -1,0 +1,53 @@
+- id: spie-2026-proceedings
+  date: "2026-08-19"
+  displayDate: "Aug 2026"
+  category: "Paper"
+  title: "Two first-author proceedings papers published in SPIE Adaptive Optics Systems X"
+  summary: "Published studies on attention-based deep learning for Shack-Hartmann wavefront reconstruction toward ULTIMATE-Subaru and the optical/opto-mechanical front-end design of TARdYS for the 6.5 m TAO telescope."
+  link: "/publications"
+  linkLabel: "Read publications"
+
+- id: spie-2026-copenhagen
+  date: "2026-06-15"
+  displayDate: "Jun 2026"
+  category: "Conference"
+  title: "Presented two posters at SPIE Astronomical Telescopes + Instrumentation 2026"
+  summary: "Presented new Vision Transformer wavefront sensing benchmarks and the TARdYS adaptive optics front-end prototype in Copenhagen, Denmark."
+  link: "/conferences"
+  linkLabel: "View presentations"
+
+- id: astroinst-2025-kyoto
+  date: "2025-11-10"
+  displayDate: "Nov 2025"
+  category: "Conference"
+  title: "Oral talk at the Optical & Infrared Astronomical Instrumentation Workshop 2025"
+  summary: "Presented the TARdYS telescope interface and adaptive optics fiber-coupling design at Kyoto Sangyo University’s Koyama Astronomical Observatory."
+  link: "https://subarutelescope.org/staff/ono/astroinst2025/"
+  linkLabel: "Workshop program"
+
+- id: sokendai-naoj-start
+  date: "2025-10-01"
+  displayDate: "Oct 2025"
+  category: "Milestone"
+  title: "Joined SOKENDAI’s Astronomical Science Program at NAOJ with JST SPRING support"
+  summary: "Started Ph.D. research at the National Astronomical Observatory of Japan (Mitaka, Tokyo) developing Vision Transformer wavefront reconstructors for ULTIMATE-Subaru."
+  link: "/projects/ultimate-subaru-vit-wfs"
+  linkLabel: "Explore project"
+
+- id: chile-japan-forum-2025
+  date: "2025-09-30"
+  displayDate: "Sep 2025"
+  category: "Conference"
+  title: "Presented TARdYS status at the Chile–Japan Academic Forum 2025 in Kyoto"
+  summary: "Gave an oral presentation on the current status of the TARdYS exoplanet hunter during Workshop 1 (Astronomy & Astronomical Instrumentation)."
+  link: "https://eventos.cmm.uchile.cl/chilejapanforum2025/program/w1/index.html"
+  linkLabel: "Forum program"
+
+- id: msc-graduation-uc
+  date: "2025-09-15"
+  displayDate: "Sep 2025"
+  category: "Milestone"
+  title: "Graduated with a Master of Science in Engineering from UC Chile (AIUC)"
+  summary: "Completed my M.Sc. thesis on the design, construction, and laboratory evaluation of the adaptive optics telescope interface for TARdYS under Prof. Leonardo Vanzi."
+  link: "/publications/2025-msc-thesis-tardys"
+  linkLabel: "View thesis"

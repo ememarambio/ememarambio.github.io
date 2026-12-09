@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import NewsList from '../components/NewsList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import ConferenceRow from '../components/ConferenceRow.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+
+const allNews = (await getCollection('news')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+const recentNews = allNews.slice(0, 4);
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const publications = (await getCollection('publications'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const conferences = (await getCollection('conferences'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 3);
+
+const timeline = await getCollection('timeline');
+---
+
+<BaseLayout>
+  <Hero />
+
+  <!-- Recent News -->
+  <section class="section section--bordered" id="news">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Dispatches</span>
+          <h2>Recent News</h2>
+        </div>
+        <a href="/news" class="section-header__link" id="home-all-news">
+          <span>All updates ({allNews.length})</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+      <NewsList items={recentNews} />
+    </div>
+  </section>
+
+  <!-- Research & Projects -->
+  <section class="section section--bordered" id="research">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Instrumentation &amp; AI</span>
+          <h2>Research &amp; Projects</h2>
+        </div>
+        <a href="/projects" class="section-header__link" id="home-all-projects">
+          <span>Explore all projects</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard entry={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Publications -->
+  <section class="section section--bordered" id="publications">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Scholarly Output</span>
+          <h2>Selected Publications</h2>
+        </div>
+        <a href="/publications" class="section-header__link" id="home-all-publications">
+          <span>All publications</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="stack-list">
+        {publications.map((pub) => (
+          <PublicationCard entry={pub} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Conferences & Talks -->
+  <section class="section section--bordered" id="conferences">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Presentations</span>
+          <h2>Conferences, Talks &amp; Posters</h2>
+        </div>
+        <a href="/conferences" class="section-header__link" id="home-all-conferences">
+          <span>Full conference list</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="conf-list">
+        {conferences.map((conf) => (
+          <ConferenceRow entry={conf} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Education, Research & Grants -->
+  <section class="section section--bordered" id="background">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Trajectory</span>
+          <h2>Education, Research &amp; Fellowships</h2>
+        </div>
+        <a href="/bio" class="section-header__link" id="home-bio-link">
+          <span>Formal biography</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <Timeline items={timeline} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .conf-list {
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 960px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+
+const publications = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const categories = Array.from(new Set(publications.map((p) => p.data.category)));
+const labelMap: Record<string, string> = {
+  journal: 'Journal',
+  conference: 'Conference / SPIE',
+  preprint: 'Preprint',
+  thesis: 'Thesis',
+};
+---
+
+<BaseLayout
+  title={`Publications — ${SITE.name}`}
+  description="Peer-reviewed papers, SPIE conference proceedings, and theses by Matías Marambio-Jiménez on adaptive optics, Vision Transformers, and astronomical instrumentation."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="eyebrow">Scholarly Output</span>
+        <h1>Publications</h1>
+        <p class="page-hero__lead">
+          Proceedings, articles, and theses spanning deep-learning wavefront sensing for
+          ULTIMATE-Subaru and adaptive-optics instrumentation for high-resolution spectroscopy.
+        </p>
+        <div class="page-hero__links">
+          <a href={SITE.links.scholar} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
+            <Icon name="scholar" size={14} />
+            Google Scholar Profile
+          </a>
+          <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
+            <Icon name="orcid" size={14} />
+            ORCID: {SITE.links.orcidId}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="Filter publications">
+          <button type="button" class="filter-pill" data-pub-filter="all" aria-pressed="true" id="filter-pub-all">
+            All ({publications.length})
+          </button>
+          <button type="button" class="filter-pill" data-pub-filter="first-author" aria-pressed="false" id="filter-pub-first">
+            First Author
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-pub-filter={cat}
+              aria-pressed="false"
+              id={`filter-pub-${cat}`}
+            >
+              {labelMap[cat] || cat}
+            </button>
+          ))}
+        </div>
+        <span class="filter-count" id="pub-filter-count">
+          Showing {publications.length} of {publications.length}
+        </span>
+      </div>
+
+      <div class="stack-list">
+        {publications.map((pub) => (
+          <PublicationCard entry={pub} filterable={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.45rem;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pub-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-filter-item="publications"]');
+  const counter = document.getElementById('pub-filter-count');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.pubFilter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let visible = 0;
+      items.forEach((item) => {
+        const match =
+          value === 'all' ||
+          (value === 'first-author' && item.dataset.firstAuthor === 'true') ||
+          item.dataset.category === value;
+
+        item.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+
+      if (counter) {
+        counter.textContent = `Showing ${visible} of ${items.length}`;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,226 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+
+const timeline = await getCollection('timeline');
+
+const plainBioText =
+  'Matías Ignacio Marambio Jiménez is a Special Researcher and Ph.D. candidate in the Astronomical Science Program at SOKENDAI (The Graduate University for Advanced Studies) and the National Astronomical Observatory of Japan (NAOJ), supported by the JST SPRING fellowship. Matías earned a Bachelor’s degree in Astronomy and a Master’s degree in Engineering Sciences at Pontificia Universidad Católica de Chile (UC Chile / AIUC), specializing in astronomical instrumentation with emphasis on high-resolution spectrographs and adaptive optics. Building on his instrumentation and deep learning expertise, his doctoral research applies Vision Transformers to multi-Shack-Hartmann wavefront reconstruction for the ULTIMATE-Subaru project. Driven by an entrepreneurial spirit, he also leads an initiative in free-space laser communications, with the long-term goal of serving as a scientific and technological bridge between Japan and Chile.';
+---
+
+<BaseLayout
+  title={`Biography — ${SITE.name}`}
+  description="Formal third-person biography, research interests, affiliations, and academic background of Matías Ignacio Marambio Jiménez."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="eyebrow">Profile</span>
+        <h1>Formal Biography</h1>
+        <p class="page-hero__lead">
+          Third-person biography for conference introductions, seminars, and collaboration materials,
+          followed by academic trajectory and fellowships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="bio-grid">
+        <div class="bio-card">
+          <div class="bio-card__header">
+            <span class="eyebrow">Third-Person Bio</span>
+            <button
+              type="button"
+              class="btn btn--sm"
+              id="copy-formal-bio"
+              data-copy-text={plainBioText}
+              data-copied-label="Bio copied!"
+            >
+              <Icon name="copy" size={13} />
+              <span data-copy-label>Copy bio text</span>
+            </button>
+          </div>
+
+          <p class="bio-card__text">
+            <strong>Matías Ignacio Marambio Jiménez</strong> is currently a Special Researcher and
+            Ph.D. candidate at{' '}
+            <span class="inline-org">
+              <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
+              <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
+            </span>{' '}
+            (The Graduate University for Advanced Studies) in Japan, studying in the Astronomical
+            Science Program at the{' '}
+            <span class="inline-org">
+              <img src="/images/logos/naoj.jpg" alt="NAOJ logo" class="inline-logo" />
+              <span>National Astronomical Observatory of Japan (NAOJ)</span>
+            </span>{' '}
+            with support from the{' '}
+            <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
+            fellowship.
+          </p>
+
+          <p class="bio-card__text">
+            Matías earned a Bachelor’s degree in Astronomy and a Master’s degree in Engineering
+            Sciences at{' '}
+            <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>{' '}
+            (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
+            specializing in astronomical instrumentation with emphasis on high-resolution
+            spectrographs and adaptive optics. Driven by an entrepreneurial spirit, he also leads a
+            project in free-space laser communications.
+          </p>
+
+          <p class="bio-card__text">
+            Building on his optical engineering and deep learning expertise, his Ph.D. research
+            focuses on applying Vision Transformers and artificial intelligence to enhance adaptive
+            optics wavefront sensing for{' '}
+            <span class="inline-org">
+              <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo" />
+              <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
+            </span>.
+            His long-term goal is to serve as a bridge between Japan and Chile, fostering
+            collaboration and advancing the global astronomical instrumentation community.
+          </p>
+        </div>
+
+        <aside class="bio-sidebar">
+          <img src={SITE.avatar} alt={SITE.name} class="bio-sidebar__photo" />
+
+          <dl class="bio-facts">
+            <div>
+              <dt>Affiliation</dt>
+              <dd>SOKENDAI · NAOJ / Subaru Telescope</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>{SITE.location}</dd>
+            </div>
+            <div>
+              <dt>ORCID</dt>
+              <dd>
+                <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">
+                  {SITE.links.orcidId}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Research Focus</dt>
+              <dd>Adaptive Optics · Vision Transformers · Shack-Hartmann WFS · Spectrograph Instrumentation</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Spanish · English · Japanese</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__titles">
+          <span class="eyebrow">Trajectory</span>
+          <h2>Education, Research &amp; Fellowships</h2>
+        </div>
+      </div>
+      <Timeline items={timeline} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .bio-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .bio-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bio-card__text {
+    font-size: var(--text-md);
+    line-height: 1.78;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .bio-card__text strong {
+    color: var(--text);
+  }
+
+  .bio-sidebar {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .bio-sidebar__photo {
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    object-position: center 20%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bio-facts {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .bio-facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .bio-facts dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 860px) {
+    .bio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bio-sidebar {
+      max-width: 420px;
+    }
+  }
+</style>

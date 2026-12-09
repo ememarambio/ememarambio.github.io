@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsList from '../components/NewsList.astro';
+import { SITE } from '../data/site';
+
+const allNews = (await getCollection('news')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const categories = Array.from(new Set(allNews.map((n) => n.data.category)));
+---
+
+<BaseLayout
+  title={`News — ${SITE.name}`}
+  description="Recent research milestones, publications, conferences, and academic updates from Matías Marambio-Jiménez."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="eyebrow">Dispatches</span>
+        <h1>News &amp; Updates</h1>
+        <p class="page-hero__lead">
+          Research milestones, new publications, conference appearances, and academic updates.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="Filter news by category">
+          <button type="button" class="filter-pill" data-news-filter="all" aria-pressed="true" id="filter-news-all">
+            All ({allNews.length})
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-news-filter={cat.toLowerCase()}
+              aria-pressed="false"
+              id={`filter-news-${cat.toLowerCase()}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <span class="filter-count" id="news-filter-count">
+          Showing {allNews.length} of {allNews.length}
+        </span>
+      </div>
+
+      <NewsList items={allNews} filterable={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-news-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-filter-item="news"]');
+  const counter = document.getElementById('news-filter-count');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.newsFilter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let visible = 0;
+      items.forEach((item) => {
+        const match = value === 'all' || item.dataset.category === value;
+        item.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+
+      if (counter) {
+        counter.textContent = `Showing ${visible} of ${items.length}`;
+      }
+    });
+  });
+</script>

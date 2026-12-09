@@ -1,0 +1,191 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const project = entry.data;
+const { Content } = await render(entry);
+
+function isExternal(url: string): boolean {
+  return /^https?:\/\//.test(url);
+}
+---
+
+<BaseLayout
+  title={`${project.title} — ${SITE.name}`}
+  description={project.summary}
+  ogImage={project.image}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container container--narrow">
+        <a href="/projects" class="back-link">
+          <Icon name="arrow-left" size={15} />
+          Back to Research &amp; Projects
+        </a>
+
+        <div class="project-badges">
+          <span class="badge badge--accent">{project.status}</span>
+          <span class="badge badge--navy">{project.period}</span>
+          <span class="badge">{project.affiliation}</span>
+        </div>
+
+        <h1 class="project-title">{project.title}</h1>
+        <p class="page-hero__lead">{project.subtitle}</p>
+
+        {project.links.length > 0 && (
+          <div class="project-links">
+            {project.links.map((link, idx) => {
+              const ext = isExternal(link.url);
+              return (
+                <a
+                  href={link.url}
+                  target={ext ? '_blank' : undefined}
+                  rel={ext ? 'noopener noreferrer' : undefined}
+                  class:list={['btn', { 'btn--primary': idx === 0 }]}
+                >
+                  <span>{link.label}</span>
+                  <Icon name={ext ? 'external' : 'arrow-right'} size={14} />
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="container container--narrow">
+        <figure class="project-hero-fig">
+          <img src={project.image} alt={project.imageAlt} class="project-hero-fig__img" />
+        </figure>
+
+        {project.metrics.length > 0 && (
+          <dl class="metrics-strip">
+            {project.metrics.map((metric) => (
+              <div class="metric-item">
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {project.tags.length > 0 && (
+          <div class="project-tags">
+            {project.tags.map((tag) => (
+              <span class="badge">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .project-title {
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-hero-fig {
+    margin: 0 0 2rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 16 / 9;
+    background: hsl(222, 46%, 8%);
+  }
+
+  .project-hero-fig__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .metric-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .metric-item dd {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

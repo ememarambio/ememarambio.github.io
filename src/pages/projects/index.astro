@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { SITE } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title={`Research & Projects — ${SITE.name}`}
+  description="Research threads and engineering projects by Matías Marambio-Jiménez: ULTIMATE-Subaru AI wavefront reconstruction, TARdYS AO front-end, and free-space laser communications."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="eyebrow">Instrumentation &amp; AI</span>
+        <h1>Research &amp; Projects</h1>
+        <p class="page-hero__lead">
+          Bridging deep learning and precision optical engineering — from Vision Transformer
+          wavefront sensing on the 8.2&nbsp;m Subaru Telescope to fiber-coupled adaptive optics
+          on Cerro Chajnantor and atmospheric laser communications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard entry={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

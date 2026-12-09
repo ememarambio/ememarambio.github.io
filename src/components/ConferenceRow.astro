@@ -1,0 +1,157 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  entry: CollectionEntry<'conferences'>;
+  filterable?: boolean;
+}
+
+const { entry, filterable = false } = Astro.props;
+const conf = entry.data;
+
+function isExternal(url: string): boolean {
+  return /^https?:\/\//.test(url);
+}
+---
+
+<article
+  class="conf-row"
+  data-filter-item={filterable ? 'conferences' : undefined}
+  data-format={conf.format.toLowerCase()}
+  data-year={String(conf.year)}
+>
+  <div class="conf-row__left">
+    <time datetime={conf.date} class="conf-row__date">{conf.displayDate}</time>
+    <span
+      class:list={[
+        'badge',
+        conf.format === 'Oral' || conf.format === 'Invited' ? 'badge--accent' : 'badge--navy',
+      ]}
+    >
+      {conf.format}
+    </span>
+  </div>
+
+  <div class="conf-row__body">
+    <h3 class="conf-row__title">{conf.title}</h3>
+    <p class="conf-row__event">{conf.event}</p>
+
+    <div class="conf-row__meta">
+      <span>
+        <Icon name="map-pin" size={13} />
+        {conf.location}
+      </span>
+      <span class="conf-row__dot" aria-hidden="true">·</span>
+      <span>{conf.affiliation}</span>
+    </div>
+
+    {conf.notes && <p class="conf-row__notes">{conf.notes}</p>}
+
+    {conf.links.length > 0 && (
+      <div class="conf-row__links">
+        {conf.links.map((link) => {
+          const ext = isExternal(link.url);
+          return (
+            <a
+              href={link.url}
+              target={ext ? '_blank' : undefined}
+              rel={ext ? 'noopener noreferrer' : undefined}
+              class="btn btn--sm btn--ghost"
+            >
+              <span>{link.label}</span>
+              <Icon name={ext ? 'external' : 'arrow-right'} size={13} />
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .conf-row {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .conf-row__left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    padding-top: 0.15rem;
+  }
+
+  .conf-row__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    min-width: 72px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .conf-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    min-width: 0;
+  }
+
+  .conf-row__title {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .conf-row__event {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .conf-row__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .conf-row__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  .conf-row__notes {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0.2rem 0 0;
+    max-width: 74ch;
+  }
+
+  .conf-row__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+  }
+
+  @media (max-width: 720px) {
+    .conf-row {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: CollectionEntry<'timeline'>[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="timeline">
+  {items.map((entry) => {
+    const item = entry.data;
+    return (
+      <li class="timeline__item">
+        <div class="timeline__period">
+          <span class="timeline__dates">{item.period}</span>
+          <span
+            class:list={[
+              'badge',
+              item.kind === 'Fellowship' ? 'badge--accent' : 'badge--navy',
+            ]}
+          >
+            {item.kind}
+          </span>
+        </div>
+
+        <div class="timeline__card">
+          <div class="timeline__head">
+            <h3 class="timeline__role">{item.role}</h3>
+            {item.url ? (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="timeline__org"
+              >
+                {item.logo && (
+                  <img
+                    src={item.logo}
+                    alt=""
+                    class:list={['inline-logo', { 'inline-logo--mono': item.logo.includes('sokendai') }]}
+                  />
+                )}
+                <span>{item.organization}</span>
+                <Icon name="external" size={12} />
+              </a>
+            ) : (
+              <p class="timeline__org">{item.organization}</p>
+            )}
+            <p class="timeline__loc">
+              <Icon name="map-pin" size={12} />
+              {item.location}
+            </p>
+          </div>
+          <p class="timeline__desc">{item.description}</p>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .timeline__period {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+  }
+
+  .timeline__dates {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timeline__card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .timeline__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .timeline__role {
+    font-family: var(--font-sans);
+    font-size: 1.03rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .timeline__org {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0;
+    width: fit-content;
+  }
+
+  a.timeline__org:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .timeline__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .timeline__desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.62;
+    margin: 0;
+  }
+
+  @media (max-width: 740px) {
+    .timeline__item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .timeline__period {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.7rem;
+    }
+  }
+</style>

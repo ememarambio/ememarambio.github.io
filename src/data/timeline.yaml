@@ -1,0 +1,44 @@
+- id: sokendai-phd
+  period: "Oct 2025 — Present"
+  kind: "Education"
+  role: "Ph.D. Candidate & Special Researcher — Astronomical Science Program"
+  organization: "SOKENDAI & National Astronomical Observatory of Japan (NAOJ)"
+  location: "Mitaka, Tokyo, Japan"
+  description: "Developing Vision Transformer architectures for multi-Shack-Hartmann wavefront reconstruction and AO telemetry-assisted data reduction for ULTIMATE-Subaru."
+  logo: "/images/logos/sokendai.png"
+  url: "https://guas-astronomy.jp/eng/index.html"
+
+- id: jst-spring
+  period: "2025 — Present"
+  kind: "Fellowship"
+  role: "JST SPRING Fellowship Recipient"
+  organization: "Japan Science and Technology Agency (JST)"
+  location: "Tokyo, Japan"
+  description: "Doctoral research fellowship supporting pioneering AI-driven astronomical instrumentation research at SOKENDAI and NAOJ."
+  url: "https://www.jst.go.jp/jisedai/spring/en/index.html"
+
+- id: uc-msc
+  period: "Mar 2023 — Sep 2025"
+  kind: "Education"
+  role: "M.Sc. in Engineering Sciences (Electrical Engineering)"
+  organization: "Pontificia Universidad Católica de Chile · Center of Astro-Engineering (AIUC)"
+  location: "Santiago, Chile"
+  description: "Designed, built, and evaluated an adaptive-optics fiber-feeding telescope interface for the TARdYS high-resolution Y-band spectrograph (Advisor: Prof. Leonardo Vanzi)."
+  url: "https://www.aiuc.puc.cl"
+
+- id: utokyo-ioa-internship
+  period: "2024"
+  kind: "Research"
+  role: "Visiting Research Intern — Adaptive Optics Systems"
+  organization: "Institute of Astronomy (IoA), The University of Tokyo"
+  location: "Mitaka, Tokyo, Japan"
+  description: "Hands-on research internship on adaptive optics optical benches and Chile–Japan instrumentation collaboration for the University of Tokyo Atacama Observatory (TAO)."
+
+- id: uc-bsc
+  period: "Mar 2017 — Jul 2022"
+  kind: "Education"
+  role: "B.Sc. in Astronomy"
+  organization: "Pontificia Universidad Católica de Chile (UC Chile)"
+  location: "Santiago, Chile"
+  description: "Undergraduate training in astrophysics and astronomical instrumentation, with emphasis on high-resolution spectrographs and optical systems."
+  url: "https://www.uc.cl/en"
