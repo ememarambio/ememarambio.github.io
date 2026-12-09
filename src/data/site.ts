@@ -6,8 +6,8 @@ export const SITE = {
   url: 'https://pudu.space',
   title: 'Matías Marambio-Jiménez — Adaptive Optics & Astronomical Instrumentation',
   description:
-    'Research portfolio of Matías Marambio-Jiménez, Ph.D. researcher in SOKENDAI’s Astronomical Science Program at NAOJ / Subaru Telescope, working on Vision Transformers for adaptive optics wavefront reconstruction and astronomical instrumentation.',
-  role: 'Ph.D. Researcher · SOKENDAI & NAOJ (Subaru Telescope)',
+    'Personal academic homepage of Matías Marambio-Jiménez, Ph.D. student in SOKENDAI’s Astronomical Science Program at NAOJ / Subaru Telescope, working on Vision Transformers for adaptive optics wavefront reconstruction and astronomical instrumentation.',
+  role: 'Ph.D. Student · SOKENDAI & NAOJ (Subaru Telescope)',
   location: 'Mitaka, Tokyo, Japan',
   emailUser: 'matias.marambio',
   emailDomain: 'grad.nao.ac.jp',
@@ -43,11 +43,11 @@ export const SITE = {
     ucChile: 'https://www.uc.cl/en',
   },
   nav: [
-    { label: 'Home', href: '/' },
-    { label: 'Publications', href: '/publications' },
-    { label: 'Conferences', href: '/conferences' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'News', href: '/news' },
-    { label: 'Bio', href: '/bio' },
+    { label: 'About', href: '/#about', homeAnchor: '#about', section: 'about' },
+    { label: 'Talks', href: '/conferences', homeAnchor: '#talks', section: 'talks' },
+    { label: 'Publications', href: '/publications', homeAnchor: '#publications', section: 'publications' },
+    { label: 'Projects', href: '/projects', homeAnchor: '#projects', section: 'projects' },
+    { label: 'News', href: '/news', homeAnchor: '#news', section: 'news' },
+    { label: 'Bio', href: '/bio', section: 'bio' },
   ],
 } as const;

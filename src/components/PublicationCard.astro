@@ -1,282 +1,246 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
 
 interface Props {
   entry: CollectionEntry<'publications'>;
   filterable?: boolean;
+  showDrawer?: boolean;
 }
 
-const { entry, filterable = false } = Astro.props;
+const { entry, filterable = false, showDrawer = false } = Astro.props;
 const pub = entry.data;
 const detailUrl = `/publications/${entry.id}`;
 
-const categoryLabels: Record<typeof pub.category, string> = {
-  journal: 'Journal Article',
-  conference: 'Conference Proceedings',
-  preprint: 'Preprint',
-  thesis: 'Thesis',
-};
-
 function isSelf(author: string): boolean {
-  const normalized = author.toLowerCase();
-  return normalized.includes('marambio');
+  return author.toLowerCase().includes('marambio');
 }
 ---
 
 <article
-  class="pub-card"
+  class="pub-row"
   data-filter-item={filterable ? 'publications' : undefined}
   data-category={pub.category}
   data-first-author={String(pub.firstAuthor)}
 >
-  <div class="pub-card__top">
-    <div class="pub-card__badges">
-      <span class="badge badge--accent">{pub.year}</span>
-      <span class="badge badge--navy">{categoryLabels[pub.category]}</span>
-      {pub.firstAuthor && <span class="badge">First Author</span>}
-    </div>
-    {pub.doi && (
-      <a
-        href={`https://doi.org/${pub.doi}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="pub-card__doi"
-      >
-        DOI: {pub.doi}
-      </a>
-    )}
-  </div>
+  <a href={detailUrl} class="pub-thumb" tabindex="-1" aria-hidden="true">
+    <img src={pub.image} alt={pub.imageAlt} decoding="async" />
+  </a>
 
-  <h3 class="pub-card__title">
-    <a href={detailUrl}>{pub.title}</a>
-  </h3>
+  <div class="pub-inner">
+    <div class="pub-meta-row">
+      <span class="conf-badge">{pub.venueShort}</span>
 
-  <p class="pub-card__authors">
-    {pub.authors.map((author, index) => (
-      <>
-        {isSelf(author) ? <strong class="pub-card__self">{author}</strong> : author}
-        {index < pub.authors.length - 1 && ', '}
-      </>
-    ))}
-  </p>
-
-  <p class="pub-card__venue">{pub.venue}</p>
-  <p class="pub-card__summary">{pub.summary}</p>
-
-  <div class="pub-card__actions">
-    <a href={detailUrl} class="btn btn--sm btn--primary">
-      <Icon name="file" size={14} />
-      Details &amp; Notes
-    </a>
-
-    {pub.links.paper && (
-      <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-        <Icon name="external" size={14} />
-        {pub.category === 'thesis' ? 'Thesis PDF' : 'Paper'}
-      </a>
-    )}
-
-    {pub.links.poster && (
-      <a href={pub.links.poster} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-        <Icon name="external" size={14} />
-        Poster
-      </a>
-    )}
-
-    {pub.links.arxiv && (
-      <a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-        <Icon name="external" size={14} />
-        arXiv
-      </a>
-    )}
-
-    {pub.links.ads && (
-      <a href={pub.links.ads} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-        <Icon name="external" size={14} />
-        NASA ADS
-      </a>
-    )}
-
-    {pub.links.code && (
-      <a href={pub.links.code} target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-        <Icon name="github" size={14} />
-        Code
-      </a>
-    )}
-
-    <button
-      type="button"
-      class="btn btn--sm btn--ghost pub-card__copy"
-      data-copy-text={pub.bibtex.trim()}
-      data-copied-label="BibTeX copied!"
-    >
-      <Icon name="copy" size={13} />
-      <span data-copy-label>Copy BibTeX</span>
-    </button>
-  </div>
-
-  <details class="pub-card__bibtex">
-    <summary class="pub-card__bibtex-toggle">
-      <Icon name="quote" size={13} />
-      <span class="pub-card__label-closed">Show BibTeX &amp; Abstract</span>
-      <span class="pub-card__label-open">Hide BibTeX &amp; Abstract</span>
-    </summary>
-    <div class="pub-card__drawer">
-      <p class="pub-card__abstract"><strong>Abstract:</strong> {pub.abstract}</p>
-      <div class="bibtex-box">
-        <pre><code>{pub.bibtex.trim()}</code></pre>
+      <div class="pub-links">
+        {pub.links.paper && (
+          <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            {pub.category === 'thesis' ? 'thesis' : 'paper'}
+          </a>
+        )}
+        {pub.links.poster && (
+          <a href={pub.links.poster} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            poster
+          </a>
+        )}
+        {pub.links.arxiv && (
+          <a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            arxiv
+          </a>
+        )}
+        {pub.links.code && (
+          <a href={pub.links.code} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            code
+          </a>
+        )}
+        <a href={detailUrl} class="lowkey-btn">
+          details
+        </a>
+        <button
+          type="button"
+          class="lowkey-btn"
+          data-copy-text={pub.bibtex.trim()}
+          data-copied-label="copied!"
+        >
+          <span data-copy-label>bibtex</span>
+        </button>
       </div>
     </div>
-  </details>
+
+    <a href={detailUrl} class="publication-title">{pub.title}</a>
+
+    <p class="publication-authors">
+      {pub.authors.map((author, index) => (
+        <>
+          {isSelf(author) ? <strong>{author}</strong> : author}
+          {index < pub.authors.length - 1 && ', '}
+        </>
+      ))}
+    </p>
+
+    <p class="publication-venue">{pub.venue}</p>
+
+    {showDrawer && (
+      <details class="pub-drawer">
+        <summary class="pub-drawer__toggle">
+          <span class="pub-drawer__closed">Show Abstract &amp; BibTeX</span>
+          <span class="pub-drawer__open">Hide Abstract &amp; BibTeX</span>
+        </summary>
+        <div class="pub-drawer__body">
+          <p class="pub-drawer__abstract"><strong>Abstract:</strong> {pub.abstract}</p>
+          <div class="bibtex-box">
+            <pre><code>{pub.bibtex.trim()}</code></pre>
+          </div>
+        </div>
+      </details>
+    )}
+  </div>
 </article>
 
 <style>
-  .pub-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: clamp(1.25rem, 2.5vw, 1.75rem);
-    box-shadow: var(--shadow-sm);
+  .pub-row {
     display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    transition: border-color var(--duration-fast) var(--ease),
-      box-shadow var(--duration-fast) var(--ease);
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.35rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .pub-card:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
+  .pub-row:first-child {
+    padding-top: 0.4rem;
   }
 
-  .pub-card__top {
+  .pub-thumb {
+    display: block;
+    flex: 0 0 9.75rem;
+    width: 9.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .pub-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+
+  .pub-row:hover .pub-thumb img {
+    opacity: 0.9;
+  }
+
+  .pub-inner {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-meta-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
     flex-wrap: wrap;
-    margin-bottom: 0.15rem;
+    gap: 0.5rem 0.65rem;
+    margin-bottom: 0.42rem;
   }
 
-  .pub-card__badges {
+  .pub-links {
     display: flex;
-    align-items: center;
-    gap: 0.45rem;
     flex-wrap: wrap;
+    gap: 0.38rem;
   }
 
-  .pub-card__doi {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
-  }
-
-  .pub-card__doi:hover {
-    color: var(--accent);
-  }
-
-  .pub-card__title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.22rem, 1.8vw, 1.42rem);
+  .publication-title {
+    display: block;
+    font-size: 1.06rem;
     font-weight: 500;
-    line-height: 1.28;
-    letter-spacing: -0.015em;
+    line-height: 1.42;
+    color: var(--text);
+    margin-bottom: 0.28rem;
   }
 
-  .pub-card__title a:hover {
-    color: var(--accent);
+  .publication-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
   }
 
-  .pub-card__authors {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    margin: 0;
+  .publication-authors {
+    font-size: 0.9rem;
     line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 0.2rem;
   }
 
-  .pub-card__self {
+  .publication-authors strong {
     color: var(--text);
     font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--accent-border);
-    text-underline-offset: 2px;
   }
 
-  .pub-card__venue {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+  .publication-venue {
+    font-size: 0.86rem;
     color: var(--text-muted);
     margin: 0;
   }
 
-  .pub-card__summary {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    margin: 0.25rem 0 0;
-    line-height: 1.62;
-    max-width: 78ch;
-  }
-
-  .pub-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .pub-drawer {
     margin-top: 0.55rem;
   }
 
-  .pub-card__copy.is-copied {
-    color: var(--accent);
-    border-color: var(--accent-border);
-    background: var(--accent-soft);
-  }
-
-  .pub-card__bibtex {
-    margin-top: 0.35rem;
-    padding-top: 0.65rem;
-    border-top: 1px dashed var(--border);
-  }
-
-  .pub-card__bibtex-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+  .pub-drawer__toggle {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
-    user-select: none;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
     list-style: none;
   }
 
-  .pub-card__bibtex-toggle::-webkit-details-marker {
+  .pub-drawer__toggle::-webkit-details-marker {
     display: none;
   }
 
-  .pub-card__bibtex-toggle:hover {
-    color: var(--accent);
+  .pub-drawer__toggle:hover {
+    color: var(--text);
   }
 
-  .pub-card__label-open {
+  .pub-drawer__open {
     display: none;
   }
 
-  .pub-card__bibtex[open] .pub-card__label-closed {
+  .pub-drawer[open] .pub-drawer__closed {
     display: none;
   }
 
-  .pub-card__bibtex[open] .pub-card__label-open {
+  .pub-drawer[open] .pub-drawer__open {
     display: inline;
   }
 
-  .pub-card__drawer {
-    margin-top: 0.85rem;
+  .pub-drawer__body {
+    margin-top: 0.75rem;
   }
 
-  .pub-card__abstract {
-    font-size: var(--text-sm);
-    line-height: 1.65;
+  .pub-drawer__abstract {
+    font-size: 0.88rem;
+    line-height: 1.62;
     color: var(--text-secondary);
     margin: 0;
+  }
+
+  @media screen and (max-width: 736px) {
+    .pub-row {
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pub-thumb {
+      width: 100%;
+      max-width: 18rem;
+      flex: none;
+    }
+
+    .pub-thumb img {
+      aspect-ratio: 16 / 10;
+    }
   }
 </style>

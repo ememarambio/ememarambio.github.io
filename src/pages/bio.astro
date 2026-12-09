@@ -2,225 +2,160 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline from '../components/Timeline.astro';
-import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 
 const timeline = await getCollection('timeline');
 
-const plainBioText =
-  'Matías Ignacio Marambio Jiménez is a Special Researcher and Ph.D. candidate in the Astronomical Science Program at SOKENDAI (The Graduate University for Advanced Studies) and the National Astronomical Observatory of Japan (NAOJ), supported by the JST SPRING fellowship. Matías earned a Bachelor’s degree in Astronomy and a Master’s degree in Engineering Sciences at Pontificia Universidad Católica de Chile (UC Chile / AIUC), specializing in astronomical instrumentation with emphasis on high-resolution spectrographs and adaptive optics. Building on his instrumentation and deep learning expertise, his doctoral research applies Vision Transformers to multi-Shack-Hartmann wavefront reconstruction for the ULTIMATE-Subaru project. Driven by an entrepreneurial spirit, he also leads an initiative in free-space laser communications, with the long-term goal of serving as a scientific and technological bridge between Japan and Chile.';
+const shortFirstPersonBio =
+  'I am Matías Ignacio Marambio Jiménez, a Ph.D. student and Special Researcher in the Astronomical Science Program at SOKENDAI and the National Astronomical Observatory of Japan (NAOJ), supported by the JST SPRING fellowship. I hold a B.Sc. in Astronomy and an M.Sc. in Engineering Sciences from Pontificia Universidad Católica de Chile (UC Chile / AIUC), where I worked on adaptive optics and fiber-feeding optics for high-resolution spectrographs. My doctoral research applies Vision Transformers to multi-Shack-Hartmann wavefront reconstruction for ULTIMATE-Subaru, alongside an entrepreneurial venture in free-space laser communications bridging Chile and Japan.';
 ---
 
 <BaseLayout
   title={`Biography — ${SITE.name}`}
-  description="Formal third-person biography, research interests, affiliations, and academic background of Matías Ignacio Marambio Jiménez."
+  description="First-person biography, research focus, affiliations, and academic trajectory of Matías Ignacio Marambio Jiménez."
 >
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__inner">
-        <span class="eyebrow">Profile</span>
-        <h1>Formal Biography</h1>
-        <p class="page-hero__lead">
-          Third-person biography for conference introductions, seminars, and collaboration materials,
-          followed by academic trajectory and fellowships.
+  <header class="page-header">
+    <div class="section-heading">
+      <h1>Biography</h1>
+      <button
+        type="button"
+        class="lowkey-btn lowkey-btn--normal"
+        id="copy-formal-bio"
+        data-copy-text={shortFirstPersonBio}
+        data-copied-label="Copied short bio!"
+      >
+        <span data-copy-label>Copy short bio</span>
+      </button>
+    </div>
+    <p class="page-header__lead">
+      My path across astronomy, adaptive optics, and AI between Chile and Japan.
+    </p>
+  </header>
+
+  <section class="home-section">
+    <div class="bio-prose">
+      <p>
+        Hello! My full name is <strong>Matías Ignacio Marambio Jiménez</strong>, and I am currently
+        a Ph.D. student and Special Researcher at{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
+          <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
+        </span>{' '}
+        (The Graduate University for Advanced Studies) in Japan, studying in the{' '}
+        <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
+        at the{' '}
+        <span class="inline-org">
+          <img src="/images/logos/naoj.jpg" alt="NAOJ logo" class="inline-logo" />
+          <span>National Astronomical Observatory of Japan (NAOJ)</span>
+        </span>{' '}
+        with support from the{' '}
+        <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
+        fellowship.
+      </p>
+
+      <p>
+        Before moving to Tokyo, I earned both my Bachelor’s degree in Astronomy and my Master’s
+        degree in Engineering Sciences at{' '}
+        <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>{' '}
+        (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
+        specializing in astronomical instrumentation with an emphasis on high-resolution
+        spectrographs and adaptive optics. During my Master’s studies, I designed and tested the
+        adaptive-optics telescope interface for the TARdYS spectrograph on the 6.5&nbsp;m TAO
+        telescope and also completed a hands-on AO internship at the University of Tokyo’s
+        Institute of Astronomy.
+      </p>
+
+      <p>
+        Building on my optical engineering background and deep learning research, my Ph.D. work
+        focuses on applying Vision Transformers and artificial intelligence to enhance
+        wavefront reconstruction and telemetry-assisted data reduction for{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo" />
+          <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
+        </span>.
+        Driven by an entrepreneurial spirit, I am also leading a project in free-space laser
+        communications. My long-term goal is to serve as a bridge between Japan and Chile,
+        fostering collaboration and advancing the global astronomical instrumentation community.
+      </p>
+    </div>
+
+    <div class="bio-facts">
+      <div class="bio-fact-item">
+        <h3>Affiliation</h3>
+        <p>SOKENDAI · NAOJ / Subaru Telescope</p>
+      </div>
+      <div class="bio-fact-item">
+        <h3>Location</h3>
+        <p>{SITE.location}</p>
+      </div>
+      <div class="bio-fact-item">
+        <h3>ORCID</h3>
+        <p>
+          <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">
+            {SITE.links.orcidId}
+          </a>
         </p>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="bio-grid">
-        <div class="bio-card">
-          <div class="bio-card__header">
-            <span class="eyebrow">Third-Person Bio</span>
-            <button
-              type="button"
-              class="btn btn--sm"
-              id="copy-formal-bio"
-              data-copy-text={plainBioText}
-              data-copied-label="Bio copied!"
-            >
-              <Icon name="copy" size={13} />
-              <span data-copy-label>Copy bio text</span>
-            </button>
-          </div>
-
-          <p class="bio-card__text">
-            <strong>Matías Ignacio Marambio Jiménez</strong> is currently a Special Researcher and
-            Ph.D. candidate at{' '}
-            <span class="inline-org">
-              <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
-              <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
-            </span>{' '}
-            (The Graduate University for Advanced Studies) in Japan, studying in the Astronomical
-            Science Program at the{' '}
-            <span class="inline-org">
-              <img src="/images/logos/naoj.jpg" alt="NAOJ logo" class="inline-logo" />
-              <span>National Astronomical Observatory of Japan (NAOJ)</span>
-            </span>{' '}
-            with support from the{' '}
-            <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
-            fellowship.
-          </p>
-
-          <p class="bio-card__text">
-            Matías earned a Bachelor’s degree in Astronomy and a Master’s degree in Engineering
-            Sciences at{' '}
-            <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>{' '}
-            (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
-            specializing in astronomical instrumentation with emphasis on high-resolution
-            spectrographs and adaptive optics. Driven by an entrepreneurial spirit, he also leads a
-            project in free-space laser communications.
-          </p>
-
-          <p class="bio-card__text">
-            Building on his optical engineering and deep learning expertise, his Ph.D. research
-            focuses on applying Vision Transformers and artificial intelligence to enhance adaptive
-            optics wavefront sensing for{' '}
-            <span class="inline-org">
-              <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo" />
-              <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
-            </span>.
-            His long-term goal is to serve as a bridge between Japan and Chile, fostering
-            collaboration and advancing the global astronomical instrumentation community.
-          </p>
-        </div>
-
-        <aside class="bio-sidebar">
-          <img src={SITE.avatar} alt={SITE.name} class="bio-sidebar__photo" />
-
-          <dl class="bio-facts">
-            <div>
-              <dt>Affiliation</dt>
-              <dd>SOKENDAI · NAOJ / Subaru Telescope</dd>
-            </div>
-            <div>
-              <dt>Base</dt>
-              <dd>{SITE.location}</dd>
-            </div>
-            <div>
-              <dt>ORCID</dt>
-              <dd>
-                <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">
-                  {SITE.links.orcidId}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>Research Focus</dt>
-              <dd>Adaptive Optics · Vision Transformers · Shack-Hartmann WFS · Spectrograph Instrumentation</dd>
-            </div>
-            <div>
-              <dt>Languages</dt>
-              <dd>Spanish · English · Japanese</dd>
-            </div>
-          </dl>
-        </aside>
+      <div class="bio-fact-item">
+        <h3>Languages</h3>
+        <p>Spanish · English · Japanese</p>
       </div>
     </div>
   </section>
 
-  <section class="section section--bordered">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Trajectory</span>
-          <h2>Education, Research &amp; Fellowships</h2>
-        </div>
-      </div>
-      <Timeline items={timeline} />
+  <section class="home-section">
+    <div class="section-heading">
+      <h2>Education, Research &amp; Fellowships</h2>
     </div>
+    <Timeline items={timeline} />
   </section>
 </BaseLayout>
 
 <style>
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 1fr 310px;
-    gap: clamp(1.75rem, 4vw, 3rem);
-    align-items: start;
+  .bio-prose {
+    max-width: 72ch;
   }
 
-  .bio-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-  }
-
-  .bio-card__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .bio-card__text {
-    font-size: var(--text-md);
-    line-height: 1.78;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  .bio-card__text strong {
+  .bio-prose p {
+    font-size: 1rem;
+    line-height: 1.76;
     color: var(--text);
+    margin-bottom: 1.15rem;
   }
 
-  .bio-sidebar {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .bio-sidebar__photo {
-    width: 100%;
-    aspect-ratio: 4 / 3.4;
-    object-fit: cover;
-    object-position: center 20%;
-    border-bottom: 1px solid var(--border);
+  .bio-prose strong {
+    font-weight: 700;
   }
 
   .bio-facts {
-    margin: 0;
-    padding: 1.25rem 1.35rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin-top: 1.75rem;
+    max-width: 72ch;
   }
 
-  .bio-facts dt {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .bio-fact-item {
+    border-top: 1px solid var(--rule);
+    padding: 0.78rem 0;
+  }
+
+  .bio-fact-item h3 {
+    font-size: 0.76rem;
+    font-weight: 700;
     color: var(--text-muted);
-    margin-bottom: 0.15rem;
+    margin: 0 0 0.22rem;
   }
 
-  .bio-facts dd {
-    margin: 0;
-    font-size: var(--text-sm);
+  .bio-fact-item p {
+    font-size: 0.92rem;
     color: var(--text);
-    line-height: 1.5;
+    margin: 0;
   }
 
-  @media (max-width: 860px) {
-    .bio-grid {
+  @media screen and (max-width: 640px) {
+    .bio-facts {
       grid-template-columns: 1fr;
-    }
-
-    .bio-sidebar {
-      max-width: 420px;
     }
   }
 </style>

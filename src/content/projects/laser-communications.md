@@ -22,7 +22,7 @@ metrics:
   - label: "Vision"
     value: "Bridging Astronomy & Optical Comms"
 links:
-  - label: "Read Formal Bio"
+  - label: "Read My Bio"
     url: "/bio"
 ---
 

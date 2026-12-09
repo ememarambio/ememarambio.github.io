@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -27,118 +26,97 @@ function isExternal(url: string): boolean {
   ogImage={project.image}
 >
   <article>
-    <header class="page-hero">
-      <div class="container container--narrow">
-        <a href="/projects" class="back-link">
-          <Icon name="arrow-left" size={15} />
-          Back to Research &amp; Projects
-        </a>
+    <header class="page-header">
+      <a href="/projects" class="back-link">&larr; Back to Research &amp; Projects</a>
 
-        <div class="project-badges">
-          <span class="badge badge--accent">{project.status}</span>
-          <span class="badge badge--navy">{project.period}</span>
-          <span class="badge">{project.affiliation}</span>
-        </div>
-
-        <h1 class="project-title">{project.title}</h1>
-        <p class="page-hero__lead">{project.subtitle}</p>
-
-        {project.links.length > 0 && (
-          <div class="project-links">
-            {project.links.map((link, idx) => {
-              const ext = isExternal(link.url);
-              return (
-                <a
-                  href={link.url}
-                  target={ext ? '_blank' : undefined}
-                  rel={ext ? 'noopener noreferrer' : undefined}
-                  class:list={['btn', { 'btn--primary': idx === 0 }]}
-                >
-                  <span>{link.label}</span>
-                  <Icon name={ext ? 'external' : 'arrow-right'} size={14} />
-                </a>
-              );
-            })}
-          </div>
-        )}
+      <div class="project-badges">
+        <span class="conf-badge">{project.status}</span>
+        <span class="conf-badge">{project.period}</span>
+        <span class="conf-badge">{project.affiliation}</span>
       </div>
+
+      <h1>{project.title}</h1>
+      <p class="page-header__lead">{project.subtitle}</p>
+
+      {project.links.length > 0 && (
+        <div class="page-header__links">
+          {project.links.map((link, idx) => {
+            const ext = isExternal(link.url);
+            return (
+              <a
+                href={link.url}
+                target={ext ? '_blank' : undefined}
+                rel={ext ? 'noopener noreferrer' : undefined}
+                class={idx === 0 ? 'soft-pill' : 'lowkey-btn lowkey-btn--normal'}
+              >
+                {link.label} {ext ? '↗' : '→'}
+              </a>
+            );
+          })}
+        </div>
+      )}
     </header>
 
-    <div class="section">
-      <div class="container container--narrow">
-        <figure class="project-hero-fig">
-          <img src={project.image} alt={project.imageAlt} class="project-hero-fig__img" />
-        </figure>
+    <section class="home-section">
+      <figure class="project-hero-fig">
+        <img src={project.image} alt={project.imageAlt} class="project-hero-fig__img" />
+      </figure>
 
-        {project.metrics.length > 0 && (
-          <dl class="metrics-strip">
-            {project.metrics.map((metric) => (
-              <div class="metric-item">
-                <dt>{metric.label}</dt>
-                <dd>{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+      {project.metrics.length > 0 && (
+        <dl class="metrics-strip">
+          {project.metrics.map((metric) => (
+            <div class="metric-item">
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-        <div class="prose">
-          <Content />
-        </div>
-
-        {project.tags.length > 0 && (
-          <div class="project-tags">
-            {project.tags.map((tag) => (
-              <span class="badge">{tag}</span>
-            ))}
-          </div>
-        )}
+      <div class="prose">
+        <Content />
       </div>
-    </div>
+
+      {project.tags.length > 0 && (
+        <div class="project-tags">
+          {project.tags.map((tag) => (
+            <span class="conf-badge">{tag}</span>
+          ))}
+        </div>
+      )}
+    </section>
   </article>
 </BaseLayout>
 
 <style>
   .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: var(--text-sm);
-    font-weight: 600;
+    display: inline-block;
+    font-size: 0.86rem;
+    font-weight: 500;
     color: var(--text-muted);
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.9rem;
   }
 
   .back-link:hover {
-    color: var(--accent);
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
   }
 
   .project-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .project-title {
-    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-    margin-bottom: 0.75rem;
-  }
-
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.25rem;
+    margin-bottom: 0.65rem;
   }
 
   .project-hero-fig {
-    margin: 0 0 2rem;
-    border-radius: var(--radius-lg);
+    margin: 0 0 1.65rem;
+    border-radius: 0.45rem;
     overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
+    border: 1px solid var(--rule);
     aspect-ratio: 16 / 9;
-    background: hsl(222, 46%, 8%);
+    background: var(--cream);
   }
 
   .project-hero-fig__img {
@@ -150,33 +128,26 @@ function isExternal(url: string): boolean {
   .metrics-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 1rem;
-    margin: 0 0 2.5rem;
-    padding: 1.25rem 1.4rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    gap: 0 1.25rem;
+    margin: 0 0 2rem;
   }
 
   .metric-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.72rem 0;
   }
 
   .metric-item dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.74rem;
+    font-weight: 700;
     color: var(--text-muted);
+    margin-bottom: 0.2rem;
   }
 
   .metric-item dd {
     margin: 0;
-    font-size: 0.96rem;
-    font-weight: 600;
+    font-size: 0.94rem;
+    font-weight: 500;
     color: var(--text);
   }
 
@@ -184,8 +155,8 @@ function isExternal(url: string): boolean {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
   }
 </style>

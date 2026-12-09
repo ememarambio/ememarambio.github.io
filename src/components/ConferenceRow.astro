@@ -1,157 +1,246 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
 
 interface Props {
   entry: CollectionEntry<'conferences'>;
   filterable?: boolean;
+  showExtended?: boolean;
 }
 
-const { entry, filterable = false } = Astro.props;
+const { entry, filterable = false, showExtended = false } = Astro.props;
 const conf = entry.data;
+const dialogId = `talk-dialog-${entry.id}`;
 
 function isExternal(url: string): boolean {
   return /^https?:\/\//.test(url);
 }
 ---
 
-<article
-  class="conf-row"
+<tr
+  class="talk-row"
   data-filter-item={filterable ? 'conferences' : undefined}
   data-format={conf.format.toLowerCase()}
-  data-year={String(conf.year)}
+  data-selected={String(conf.selected)}
 >
-  <div class="conf-row__left">
-    <time datetime={conf.date} class="conf-row__date">{conf.displayDate}</time>
-    <span
-      class:list={[
-        'badge',
-        conf.format === 'Oral' || conf.format === 'Invited' ? 'badge--accent' : 'badge--navy',
-      ]}
-    >
-      {conf.format}
-    </span>
-  </div>
+  <td class="talk-row__cell">
+    <div class="talk-row__line">
+      <div class="talk-row__text">
+        <span class="talk-row__event">
+          <strong>{conf.format}</strong> · {conf.event}
+        </span>
+        <span class="talk-row__sep" aria-hidden="true"> — </span>
+        <span class="talk-row__title">{conf.title}</span>,{' '}
+        <span class="talk-date">{conf.displayDate}</span>
+        {showExtended && (
+          <span class="talk-row__loc"> ({conf.location})</span>
+        )}
+      </div>
 
-  <div class="conf-row__body">
-    <h3 class="conf-row__title">{conf.title}</h3>
-    <p class="conf-row__event">{conf.event}</p>
-
-    <div class="conf-row__meta">
-      <span>
-        <Icon name="map-pin" size={13} />
-        {conf.location}
-      </span>
-      <span class="conf-row__dot" aria-hidden="true">·</span>
-      <span>{conf.affiliation}</span>
+      <button
+        type="button"
+        class="talk-abstract-button"
+        data-dialog-open={dialogId}
+      >
+        Abstract
+      </button>
     </div>
 
-    {conf.notes && <p class="conf-row__notes">{conf.notes}</p>}
-
-    {conf.links.length > 0 && (
-      <div class="conf-row__links">
-        {conf.links.map((link) => {
-          const ext = isExternal(link.url);
-          return (
-            <a
-              href={link.url}
-              target={ext ? '_blank' : undefined}
-              rel={ext ? 'noopener noreferrer' : undefined}
-              class="btn btn--sm btn--ghost"
-            >
-              <span>{link.label}</span>
-              <Icon name={ext ? 'external' : 'arrow-right'} size={13} />
-            </a>
-          );
-        })}
-      </div>
+    {showExtended && conf.notes && (
+      <p class="talk-row__notes">{conf.notes}</p>
     )}
-  </div>
-</article>
+
+    <dialog id={dialogId} class="talk-abstract-dialog" aria-labelledby={`${dialogId}-title`}>
+      <div class="talk-abstract-dialog__header">
+        <div>
+          <p class="talk-abstract-dialog__meta">
+            {conf.format} · {conf.displayDate} · {conf.location}
+          </p>
+          <h3 id={`${dialogId}-title`}>{conf.title}</h3>
+        </div>
+        <button
+          type="button"
+          class="talk-abstract-close"
+          data-dialog-close={dialogId}
+          aria-label="Close abstract dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="talk-abstract-dialog__body">
+        <p class="talk-abstract-dialog__event">
+          <strong>Event:</strong> {conf.event}
+        </p>
+        <p class="talk-abstract-dialog__affil">
+          <strong>Affiliation:</strong> {conf.affiliation}
+        </p>
+        {conf.notes && <p>{conf.notes}</p>}
+
+        {conf.links.length > 0 && (
+          <div class="talk-abstract-dialog__links">
+            {conf.links.map((link) => {
+              const ext = isExternal(link.url);
+              return (
+                <a
+                  href={link.url}
+                  target={ext ? '_blank' : undefined}
+                  rel={ext ? 'noopener noreferrer' : undefined}
+                  class="lowkey-btn"
+                >
+                  {link.label} {ext ? '↗' : '→'}
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </dialog>
+  </td>
+</tr>
 
 <style>
-  .conf-row {
-    display: grid;
-    grid-template-columns: 168px 1fr;
-    gap: 1.5rem;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
+  .talk-row__cell {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.65rem 0;
+    color: var(--text);
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
 
-  .conf-row__left {
+  .talk-row__line {
     display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-    padding-top: 0.15rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
-  .conf-row__date {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    min-width: 72px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .conf-row__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.38rem;
+  .talk-row__text {
     min-width: 0;
   }
 
-  .conf-row__title {
-    font-family: var(--font-serif);
-    font-size: 1.24rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-
-  .conf-row__event {
-    font-size: var(--text-sm);
-    font-weight: 600;
+  .talk-row__event strong {
     color: var(--text);
-    margin: 0;
+    font-weight: 600;
   }
 
-  .conf-row__meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+  .talk-row__title {
+    color: var(--text-secondary);
+  }
+
+  .talk-date {
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .talk-row__loc {
+    font-size: 0.86rem;
     color: var(--text-muted);
   }
 
-  .conf-row__meta > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-  }
-
-  .conf-row__notes {
-    font-size: var(--text-sm);
+  .talk-row__notes {
+    font-size: 0.86rem;
     color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0.2rem 0 0;
-    max-width: 74ch;
+    margin: 0.32rem 0 0;
+    max-width: 76ch;
   }
 
-  .conf-row__links {
+  .talk-abstract-button {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .talk-abstract-button:hover {
+    color: var(--accent);
+  }
+
+  .talk-abstract-dialog {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.7rem;
+    box-shadow: 0 1.4rem 4rem rgba(0, 0, 0, 0.22);
+    color: var(--text);
+    max-height: min(82vh, 42rem);
+    max-width: min(40rem, calc(100vw - 2rem));
+    padding: 1.45rem 1.5rem;
+    width: 100%;
+    margin: auto;
+  }
+
+  .talk-abstract-dialog::backdrop {
+    background: rgba(20, 16, 14, 0.42);
+    backdrop-filter: blur(4px);
+  }
+
+  .talk-abstract-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.85rem;
+  }
+
+  .talk-abstract-dialog__meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.25rem;
+  }
+
+  .talk-abstract-dialog__header h3 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .talk-abstract-close {
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-size: 1.65rem;
+    line-height: 1;
+    padding: 0 0.2rem;
+  }
+
+  .talk-abstract-close:hover {
+    color: var(--accent);
+  }
+
+  .talk-abstract-dialog__body {
+    margin-top: 1rem;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .talk-abstract-dialog__event,
+  .talk-abstract-dialog__affil {
+    font-size: 0.88rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .talk-abstract-dialog__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.45rem;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
   }
 
-  @media (max-width: 720px) {
-    .conf-row {
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
+  @media screen and (max-width: 640px) {
+    .talk-row__line {
+      flex-direction: column;
+      gap: 0.25rem;
     }
   }
 </style>

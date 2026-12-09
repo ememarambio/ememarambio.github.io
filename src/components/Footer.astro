@@ -1,104 +1,42 @@
 ---
 import { SITE } from '../data/site';
-import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__identity">
-      <p class="site-footer__name">{SITE.name}</p>
-      <p class="site-footer__meta">
-        {SITE.role} · {SITE.location}
-      </p>
-      <p class="site-footer__copy">
-        &copy; {year} {SITE.name}. Hosted at <a href={SITE.url} class="text-link">{SITE.domain}</a>.
-      </p>
-    </div>
-
-    <div class="site-footer__links" aria-label="Academic and Social Profiles">
-      <a href={SITE.links.scholar} target="_blank" rel="noopener noreferrer" class="footer-link">
-        <Icon name="scholar" size={16} />
-        <span>Google Scholar</span>
-      </a>
-      <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="footer-link">
-        <Icon name="orcid" size={16} />
-        <span>ORCID</span>
-      </a>
-      <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="footer-link">
-        <Icon name="github" size={16} />
-        <span>GitHub</span>
-      </a>
-      <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="footer-link">
-        <Icon name="linkedin" size={16} />
-        <span>LinkedIn</span>
-      </a>
-    </div>
-  </div>
+  <ul class="site-footer__list">
+    <li>&copy; {year} {SITE.name}</li>
+    <li><a href={SITE.url} class="text-link">{SITE.domain}</a></li>
+    <li><a href={SITE.links.scholar} target="_blank" rel="noopener noreferrer" class="text-link">Google Scholar</a></li>
+    <li><a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">ORCID</a></li>
+    <li><a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></li>
+    <li><a href="/bio" class="text-link">Bio</a></li>
+  </ul>
 </footer>
 
 <style>
   .site-footer {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid var(--border);
-    background: var(--bg-elevated);
-    padding-block: 2.5rem;
-    margin-top: 2rem;
-  }
-
-  .site-footer__inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .site-footer__name {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--text);
-    margin: 0 0 0.25rem;
-  }
-
-  .site-footer__meta {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    margin: 0 0 0.55rem;
-  }
-
-  .site-footer__copy {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    padding: 1.5rem 0 2.25rem;
     color: var(--text-muted);
-    margin: 0;
+    font-size: 0.78rem;
   }
 
-  .site-footer__links {
+  .site-footer__list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  .footer-link {
-    display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.45rem 0.78rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
+    gap: 0.55rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .footer-link:hover {
-    color: var(--accent);
-    border-color: var(--accent-border);
-    transform: translateY(-1px);
+  .site-footer__list a {
+    color: var(--text-muted);
+  }
+
+  .site-footer__list a:hover {
+    color: var(--text);
   }
 </style>

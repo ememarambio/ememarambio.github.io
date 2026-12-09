@@ -1,97 +1,72 @@
 /* ==========================================================================
-   Observatory Editorial Design System — Tokens
-   Light default (warm archival alabaster & observatory navy)
-   Dark mode (deep Maunakea midnight & 589 nm sodium-laser amber)
+   Minimalist Academic Design System — Tokens
+   Inspired by crisp flat editorial portfolios: pure canvas, warm cream
+   dividers, deep espresso ink, and a warm observatory dark mode.
    ========================================================================== */
 
 :root {
-  /* Color Palette — Light Mode (Default) */
-  --bg: hsl(36, 28%, 97%);
-  --bg-elevated: hsl(0, 0%, 100%);
-  --bg-subtle: hsl(36, 18%, 93%);
-  --bg-hover: hsl(36, 22%, 90%);
+  color-scheme: light;
 
-  --text: hsl(218, 45%, 13%);
-  --text-secondary: hsl(217, 22%, 32%);
-  --text-muted: hsl(216, 15%, 45%);
-  --text-inverse: hsl(36, 30%, 97%);
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --cream: #f5f0e7;
+  --rule: #ebe4d8;
 
-  --brand-navy: hsl(219, 73%, 17%);
-  --brand-navy-soft: hsla(219, 73%, 17%, 0.07);
+  --ink: #271a16;
+  --text: #271a16;
+  --text-secondary: #4a3b35;
+  --text-muted: #7a6860;
 
-  --accent: hsl(30, 92%, 37%);
-  --accent-hover: hsl(28, 92%, 31%);
-  --accent-soft: hsla(32, 92%, 44%, 0.11);
-  --accent-border: hsla(32, 92%, 40%, 0.28);
+  --soft-accent: #e4cfb9;
+  --accent: #8f4333;
+  --accent-hover: #6d2e20;
+  --accent-soft: rgba(143, 67, 51, 0.09);
 
-  --border: hsla(218, 40%, 16%, 0.11);
-  --border-strong: hsla(218, 40%, 16%, 0.22);
+  --border: #ebe4d8;
+  --border-strong: #c6b7a8;
 
-  --shadow-sm: 0 1px 2px hsla(218, 45%, 13%, 0.05), 0 1px 1px hsla(218, 45%, 13%, 0.03);
-  --shadow-md: 0 8px 24px -8px hsla(218, 45%, 13%, 0.10), 0 2px 6px -2px hsla(218, 45%, 13%, 0.05);
-  --shadow-lg: 0 20px 44px -16px hsla(218, 45%, 13%, 0.16), 0 4px 12px -4px hsla(218, 45%, 13%, 0.06);
-
-  /* Header glass */
-  --nav-bg: hsla(36, 28%, 97%, 0.84);
-
-  /* Typography */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid Type Scale */
   --text-xs: 0.78rem;
-  --text-sm: 0.885rem;
-  --text-base: 1rem;
-  --text-md: 1.08rem;
+  --text-sm: 0.9rem;
+  --text-base: 0.98rem;
+  --text-md: 1.04rem;
   --text-lg: 1.24rem;
-  --text-xl: clamp(1.45rem, 2.2vw, 1.85rem);
-  --text-2xl: clamp(1.85rem, 3.2vw, 2.5rem);
-  --text-3xl: clamp(2.25rem, 4.4vw, 3.35rem);
+  --text-xl: 1.52rem;
+  --text-2xl: clamp(1.65rem, 2.5vw, 2.05rem);
 
-  /* Layout & Spacing */
-  --container: 1080px;
-  --container-narrow: 780px;
-  --gutter: clamp(1.2rem, 4vw, 2.5rem);
-  --section-gap: clamp(3.5rem, 7vw, 5.5rem);
+  --max-shell: 1580px;
+  --nav-height: 4.3rem;
+  --left-rail: 19.5rem;
+  --right-rail: 19.5rem;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 0.35rem;
+  --radius-md: 0.6rem;
   --radius-pill: 999px;
 
-  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 240ms;
+  --duration-fast: 160ms;
 }
 
 :root[data-theme='dark'] {
-  --bg: hsl(222, 46%, 7%);
-  --bg-elevated: hsl(222, 38%, 11%);
-  --bg-subtle: hsl(222, 32%, 15%);
-  --bg-hover: hsl(222, 30%, 19%);
+  color-scheme: dark;
 
-  --text: hsl(38, 22%, 94%);
-  --text-secondary: hsl(216, 20%, 78%);
-  --text-muted: hsl(216, 16%, 60%);
-  --text-inverse: hsl(222, 46%, 7%);
+  --canvas: #111318;
+  --surface: #111318;
+  --cream: #1a1f28;
+  --rule: #252b37;
 
-  --brand-navy: hsl(38, 22%, 94%);
-  --brand-navy-soft: hsla(216, 30%, 88%, 0.08);
+  --ink: #f3eee7;
+  --text: #f3eee7;
+  --text-secondary: #cbc5bc;
+  --text-muted: #8f98a8;
 
-  --accent: hsl(36, 88%, 59%);
-  --accent-hover: hsl(38, 92%, 67%);
-  --accent-soft: hsla(36, 88%, 59%, 0.13);
-  --accent-border: hsla(36, 88%, 59%, 0.32);
+  --soft-accent: #2d241e;
+  --accent: #e09f5a;
+  --accent-hover: #f0b574;
+  --accent-soft: rgba(224, 159, 90, 0.14);
 
-  --border: hsla(216, 28%, 88%, 0.10);
-  --border-strong: hsla(216, 28%, 88%, 0.22);
-
-  --shadow-sm: 0 1px 0 inset hsla(216, 30%, 92%, 0.05), 0 2px 6px hsla(222, 60%, 2%, 0.45);
-  --shadow-md: 0 1px 0 inset hsla(216, 30%, 92%, 0.06), 0 12px 30px -10px hsla(222, 60%, 2%, 0.65);
-  --shadow-lg: 0 1px 0 inset hsla(216, 30%, 92%, 0.08), 0 24px 50px -16px hsla(222, 60%, 2%, 0.8);
-
-  --nav-bg: hsla(222, 46%, 7%, 0.84);
+  --border: #252b37;
+  --border-strong: #3d4657;
 }

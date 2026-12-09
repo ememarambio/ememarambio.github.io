@@ -1,18 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import ConferenceRow from '../components/ConferenceRow.astro';
+import PublicationCard from '../components/PublicationCard.astro';
 import NewsList from '../components/NewsList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import PublicationCard from '../components/PublicationCard.astro';
-import ConferenceRow from '../components/ConferenceRow.astro';
 import Timeline from '../components/Timeline.astro';
-import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
 
 const allNews = (await getCollection('news')).sort((a, b) =>
   b.data.date.localeCompare(a.data.date)
 );
-const recentNews = allNews.slice(0, 4);
 
 const projects = (await getCollection('projects'))
   .filter((p) => p.data.featured)
@@ -22,144 +20,272 @@ const publications = (await getCollection('publications'))
   .filter((p) => p.data.featured)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const conferences = (await getCollection('conferences'))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 3);
+const conferences = (await getCollection('conferences')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
 
 const timeline = await getCollection('timeline');
 ---
 
-<BaseLayout>
-  <Hero />
+<BaseLayout isHome={true} showRightRail={true}>
+  <!-- About (First-Person) -->
+  <section class="home-section" id="about">
+    <div class="section-heading">
+      <h2>About</h2>
+      <a href="/bio" class="soft-pill" id="home-bio-pill">First-person bio &rarr;</a>
+    </div>
 
-  <!-- Recent News -->
-  <section class="section section--bordered" id="news">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Dispatches</span>
-          <h2>Recent News</h2>
-        </div>
-        <a href="/news" class="section-header__link" id="home-all-news">
-          <span>All updates ({allNews.length})</span>
-          <Icon name="arrow-right" size={15} />
-        </a>
+    <p class="about-lead">
+      Hello! I am a Ph.D. student and Special Researcher in{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/sokendai.png" alt="" class="inline-logo inline-logo--mono" />
+        <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
+      </span>’s{' '}
+      <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
+      at the National Astronomical Observatory of Japan (NAOJ) / Subaru Telescope, supported through
+      the <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
+      fellowship. Prior to moving to Tokyo, I completed my B.Sc. in Astronomy and M.Sc. in
+      Engineering Sciences at{' '}
+      <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">UC Chile</a>{' '}
+      (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
+      working with Prof. Leonardo Vanzi.
+    </p>
+
+    <p class="about-lead">
+      I am broadly interested in combining deep learning and precision optical engineering for
+      next-generation telescopes. Currently, my research focuses on Vision Transformer models for
+      multi-Shack-Hartmann wavefront reconstruction in{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/ultimate.png" alt="" class="inline-logo" />
+        <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
+      </span>,
+      alongside adaptive-optics spectrograph instrumentation (TARdYS) and free-space laser
+      communications.
+    </p>
+
+    <div class="about-highlights">
+      <div class="about-highlight-card">
+        <h3>Current role</h3>
+        <p>Ph.D. Researcher at SOKENDAI / NAOJ</p>
       </div>
-      <NewsList items={recentNews} />
+      <div class="about-highlight-card">
+        <h3>Research focus</h3>
+        <p>AI wavefront sensing &amp; adaptive optics</p>
+      </div>
+      <div class="about-highlight-card">
+        <h3>Fellowship</h3>
+        <p>JST SPRING Doctoral Scholar</p>
+      </div>
+      <div class="about-highlight-card">
+        <h3>Bridge</h3>
+        <p>Chile–Japan astronomy &amp; optical comms</p>
+      </div>
     </div>
   </section>
 
-  <!-- Research & Projects -->
-  <section class="section section--bordered" id="research">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Instrumentation &amp; AI</span>
-          <h2>Research &amp; Projects</h2>
+  <!-- Conferences & Talks -->
+  <section class="home-section" id="talks">
+    <div class="section-heading">
+      <h2>Conferences &amp; Talks</h2>
+      <div class="section-heading__actions">
+        <div class="segmented-filter" role="group" aria-label="Filter talks and posters">
+          <button type="button" data-talk-filter="all" aria-pressed="true" id="home-talk-all">All</button>
+          <button type="button" data-talk-filter="oral" aria-pressed="false" id="home-talk-oral">Oral</button>
+          <button type="button" data-talk-filter="poster" aria-pressed="false" id="home-talk-poster">Poster</button>
         </div>
-        <a href="/projects" class="section-header__link" id="home-all-projects">
-          <span>Explore all projects</span>
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </div>
-
-      <div class="projects-grid">
-        {projects.map((project) => (
-          <ProjectCard entry={project} />
-        ))}
+        <a href="/conferences" class="soft-pill" id="home-all-conferences">Full list &rarr;</a>
       </div>
     </div>
+
+    <table class="talks-table">
+      <tbody>
+        {conferences.map((conf) => (
+          <ConferenceRow entry={conf} filterable={true} />
+        ))}
+      </tbody>
+    </table>
   </section>
 
   <!-- Selected Publications -->
-  <section class="section section--bordered" id="publications">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Scholarly Output</span>
-          <h2>Selected Publications</h2>
-        </div>
-        <a href="/publications" class="section-header__link" id="home-all-publications">
-          <span>All publications</span>
-          <Icon name="arrow-right" size={15} />
+  <section class="home-section" id="publications">
+    <div class="section-heading">
+      <h2>Selected Publications</h2>
+      <div class="section-heading__actions">
+        <a
+          href={SITE.links.scholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-pill"
+          id="home-scholar-pill"
+        >
+          Full list in Google Scholar &#8599;
         </a>
+        <a href="/publications" class="soft-pill" id="home-all-publications">All papers &rarr;</a>
       </div>
+    </div>
 
-      <div class="stack-list">
-        {publications.map((pub) => (
-          <PublicationCard entry={pub} />
-        ))}
-      </div>
+    <div class="pub-list">
+      {publications.map((pub) => (
+        <PublicationCard entry={pub} />
+      ))}
     </div>
   </section>
 
-  <!-- Recent Conferences & Talks -->
-  <section class="section section--bordered" id="conferences">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Presentations</span>
-          <h2>Conferences, Talks &amp; Posters</h2>
-        </div>
-        <a href="/conferences" class="section-header__link" id="home-all-conferences">
-          <span>Full conference list</span>
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </div>
+  <!-- News -->
+  <section class="home-section" id="news">
+    <div class="section-heading">
+      <h2>News</h2>
+      <a href="/news" class="soft-pill" id="home-all-news">All news ({allNews.length}) &rarr;</a>
+    </div>
+    <NewsList items={allNews} compact={true} />
+  </section>
 
-      <div class="conf-list">
-        {conferences.map((conf) => (
-          <ConferenceRow entry={conf} />
-        ))}
-      </div>
+  <!-- Research & Projects -->
+  <section class="home-section" id="projects">
+    <div class="section-heading">
+      <h2>Research &amp; Projects</h2>
+      <a href="/projects" class="soft-pill" id="home-all-projects">All projects &rarr;</a>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard entry={project} />
+      ))}
     </div>
   </section>
 
-  <!-- Education, Research & Grants -->
-  <section class="section section--bordered" id="background">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-header__titles">
-          <span class="eyebrow">Trajectory</span>
-          <h2>Education, Research &amp; Fellowships</h2>
-        </div>
-        <a href="/bio" class="section-header__link" id="home-bio-link">
-          <span>Formal biography</span>
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </div>
+  <!-- Background & Miscellaneous -->
+  <section class="home-section" id="background">
+    <div class="section-heading">
+      <h2>Background &amp; Miscellaneous</h2>
+      <a href="/bio" class="soft-pill">Read full bio &rarr;</a>
+    </div>
 
-      <Timeline items={timeline} />
+    <Timeline items={timeline} />
+
+    <div class="misc-note">
+      <h3>Miscellaneous</h3>
+      <p>
+        I enjoy hands-on optical bench alignment as much as training attention models on millions
+        of wavefront frames. Outside the lab, I am driven by an entrepreneurial curiosity around
+        free-space laser communications and building long-term research bridges between Chile and
+        Japan. Always happy to grab a coffee in Mitaka or Santiago!
+      </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .about-lead {
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 74ch;
+    color: var(--text);
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .about-highlight-card {
+    border-top: 1px solid var(--rule);
+    padding: 0.78rem 0.5rem 0.78rem 0;
+  }
+
+  .about-highlight-card h3 {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    margin: 0 0 0.22rem;
+  }
+
+  .about-highlight-card p {
+    font-size: 0.94rem;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .talks-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+  }
+
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
-  .stack-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
+  .misc-note {
+    margin-top: 1.4rem;
   }
 
-  .conf-list {
-    border-top: 1px solid var(--border);
+  .misc-note h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
   }
 
-  @media (max-width: 960px) {
-    .projects-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .misc-note p {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    max-width: 74ch;
+    color: var(--text-secondary);
   }
 
-  @media (max-width: 640px) {
+  @media screen and (max-width: 680px) {
+    .about-highlights,
     .projects-grid {
       grid-template-columns: 1fr;
     }
   }
 </style>
+
+<script>
+  // Talks segmented filter
+  const talkBtns = document.querySelectorAll<HTMLButtonElement>('[data-talk-filter]');
+  const talkRows = document.querySelectorAll<HTMLElement>('[data-filter-item="conferences"]');
+
+  talkBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.talkFilter || 'all';
+      talkBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      talkRows.forEach((row) => {
+        const match = val === 'all' || row.dataset.format === val;
+        row.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // Talk Abstract native dialog handlers
+  document.addEventListener('click', (event) => {
+    const openBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-open]');
+    if (openBtn) {
+      const dlg = document.getElementById(openBtn.dataset.dialogOpen || '') as HTMLDialogElement | null;
+      dlg?.showModal();
+      return;
+    }
+
+    const closeBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-close]');
+    if (closeBtn) {
+      const dlg = document.getElementById(closeBtn.dataset.dialogClose || '') as HTMLDialogElement | null;
+      dlg?.close();
+      return;
+    }
+
+    const dlg = event.target instanceof HTMLDialogElement ? event.target : null;
+    if (dlg) {
+      dlg.close();
+    }
+  });
+</script>

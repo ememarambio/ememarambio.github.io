@@ -9,13 +9,15 @@ authors:
   - "Yusei Koyama"
   - "Masayuki Akiyama"
 venue: "Proc. SPIE 14150, Adaptive Optics Systems X, 141505I"
-venueShort: "SPIE 2026 · Adaptive Optics Systems X"
+venueShort: "SPIE 2026"
 date: 2026-08-19
 year: 2026
 category: "conference"
 firstAuthor: true
 featured: true
 doi: "10.1117/12.3101171"
+image: "/images/pub/vit-shwfs.jpg"
+imageAlt: "Shack-Hartmann wavefront sensor array and reconstructed pupil phase"
 summary: "Benchmarks a custom Vision Transformer (with RoPE, register tokens, and a cross-attention decoder) against U-Net and MAP linear reconstructors on 3.5 million Subaru-pupil SHWFS pairs across four subaperture samplings."
 abstract: "A systematic performance evaluation of attention-based deep-learning models for wavefront reconstruction in Shack-Hartmann wavefront sensor (SHWFS) systems is presented. While deep learning has been extensively applied to pyramid and focal-plane wavefront sensing, its application to standard SHWFS configurations remains relatively underexplored. A simulation dataset consisting of 3.5 million open-loop uncorrelated turbulent phase and image pairs modeled after the Subaru Telescope pupil was generated. The dataset spans four pupil-sampling cases (8×8, 16×16, 20×20, and 32×32 subapertures) under realistic conditions. A custom Vision Transformer (ViT) which incorporates features such as rotary positional embeddings, register tokens, and a cross-attention decoder, is benchmarked against a fully convolutional U-Net and a classical Maximum A Posteriori (MAP) linear reconstructor. The results show that the ViT architecture yields the lowest overall residual phase variance across all tested subaperture configurations, demonstrating a robust capability to model global spatial correlations and spot-to-spot cross-coupling across the pupil. While the U-Net performs competitively by capturing localized features, it exhibits ~1.5 times more residual variance per mode than the ViT, which is relatively significant in high-order modes. This study represents a key step toward implementing attention-based models for high-order wavefront sensing and telemetry-assisted data reduction in next-generation instrument suites like ULTIMATE-Subaru."
 keywords:

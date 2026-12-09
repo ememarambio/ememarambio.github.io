@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
 
 interface Props {
   items: CollectionEntry<'timeline'>[];
@@ -9,52 +8,39 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="timeline">
+<ol class="timeline-list">
   {items.map((entry) => {
     const item = entry.data;
     return (
-      <li class="timeline__item">
-        <div class="timeline__period">
-          <span class="timeline__dates">{item.period}</span>
-          <span
-            class:list={[
-              'badge',
-              item.kind === 'Fellowship' ? 'badge--accent' : 'badge--navy',
-            ]}
-          >
-            {item.kind}
-          </span>
+      <li class="timeline-row">
+        <div class="timeline-row__period">
+          <span class="timeline-row__dates">{item.period}</span>
+          <span class="timeline-row__kind">{item.kind}</span>
         </div>
 
-        <div class="timeline__card">
-          <div class="timeline__head">
-            <h3 class="timeline__role">{item.role}</h3>
+        <div class="timeline-row__body">
+          <h3 class="timeline-row__role">{item.role}</h3>
+          <p class="timeline-row__org">
             {item.url ? (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="timeline__org"
-              >
-                {item.logo && (
-                  <img
-                    src={item.logo}
-                    alt=""
-                    class:list={['inline-logo', { 'inline-logo--mono': item.logo.includes('sokendai') }]}
-                  />
-                )}
-                <span>{item.organization}</span>
-                <Icon name="external" size={12} />
+              <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span class="inline-org">
+                  {item.logo && (
+                    <img
+                      src={item.logo}
+                      alt=""
+                      class:list={['inline-logo', { 'inline-logo--mono': item.logo.includes('sokendai') }]}
+                    />
+                  )}
+                  <span>{item.organization}</span>
+                </span>
               </a>
             ) : (
-              <p class="timeline__org">{item.organization}</p>
+              <span>{item.organization}</span>
             )}
-            <p class="timeline__loc">
-              <Icon name="map-pin" size={12} />
-              {item.location}
-            </p>
-          </div>
-          <p class="timeline__desc">{item.description}</p>
+            {' · '}
+            <span class="timeline-row__loc">{item.location}</span>
+          </p>
+          <p class="timeline-row__desc">{item.description}</p>
         </div>
       </li>
     );
@@ -62,105 +48,86 @@ const { items } = Astro.props;
 </ol>
 
 <style>
-  .timeline {
+  .timeline-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    position: relative;
   }
 
-  .timeline__item {
+  .timeline-row {
     display: grid;
-    grid-template-columns: 205px 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 11.5rem 1fr;
+    gap: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
     align-items: start;
   }
 
-  .timeline__period {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
+  .timeline-row:first-child {
     padding-top: 0.25rem;
   }
 
-  .timeline__dates {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+  .timeline-row__period {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.12rem;
+  }
+
+  .timeline-row__dates {
+    font-size: 0.8rem;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
 
-  .timeline__card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.2rem 1.4rem;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+  .timeline-row__kind {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
   }
 
-  .timeline__head {
+  .timeline-row__body {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
+    min-width: 0;
   }
 
-  .timeline__role {
-    font-family: var(--font-sans);
-    font-size: 1.03rem;
+  .timeline-row__role {
+    font-size: 0.98rem;
     font-weight: 600;
     color: var(--text);
-  }
-
-  .timeline__org {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--accent);
-    margin: 0;
-    width: fit-content;
-  }
-
-  a.timeline__org:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .timeline__loc {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
     margin: 0;
   }
 
-  .timeline__desc {
-    font-size: var(--text-sm);
+  .timeline-row__org {
+    font-size: 0.88rem;
     color: var(--text-secondary);
-    line-height: 1.62;
     margin: 0;
   }
 
-  @media (max-width: 740px) {
-    .timeline__item {
+  .timeline-row__loc {
+    color: var(--text-muted);
+  }
+
+  .timeline-row__desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0.15rem 0 0;
+    max-width: 72ch;
+  }
+
+  @media screen and (max-width: 680px) {
+    .timeline-row {
       grid-template-columns: 1fr;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
 
-    .timeline__period {
+    .timeline-row__period {
       flex-direction: row;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
   }
 </style>

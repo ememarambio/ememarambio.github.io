@@ -15,55 +15,51 @@ const formats = Array.from(new Set(conferences.map((c) => c.data.format)));
   title={`Conferences & Talks — ${SITE.name}`}
   description="International conferences, oral presentations, posters, and instrumentation workshops presented by Matías Marambio-Jiménez."
 >
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__inner">
-        <span class="eyebrow">Presentations</span>
-        <h1>Conferences, Talks &amp; Posters</h1>
-        <p class="page-hero__lead">
-          Selected talks, posters, and instrumentation workshop presentations across
-          international adaptive optics and astronomy forums in Europe, Japan, and Chile.
-        </p>
-      </div>
-    </div>
-  </section>
+  <header class="page-header">
+    <h1>Conferences, Talks &amp; Posters</h1>
+    <p class="page-header__lead">
+      My talks, conference posters, and instrumentation workshop presentations in adaptive optics
+      and astronomy across Europe, Japan, and Chile.
+    </p>
+  </header>
 
-  <section class="section">
-    <div class="container">
-      <div class="filter-bar">
-        <div class="filter-pills" role="group" aria-label="Filter presentations by format">
-          <button type="button" class="filter-pill" data-conf-filter="all" aria-pressed="true" id="filter-conf-all">
-            All ({conferences.length})
+  <section class="home-section">
+    <div class="filter-toolbar">
+      <div class="segmented-filter" role="group" aria-label="Filter presentations by format">
+        <button type="button" data-conf-filter="all" aria-pressed="true" id="filter-conf-all">
+          All ({conferences.length})
+        </button>
+        {formats.map((format) => (
+          <button
+            type="button"
+            data-conf-filter={format.toLowerCase()}
+            aria-pressed="false"
+            id={`filter-conf-${format.toLowerCase()}`}
+          >
+            {format}
           </button>
-          {formats.map((format) => (
-            <button
-              type="button"
-              class="filter-pill"
-              data-conf-filter={format.toLowerCase()}
-              aria-pressed="false"
-              id={`filter-conf-${format.toLowerCase()}`}
-            >
-              {format}
-            </button>
-          ))}
-        </div>
-        <span class="filter-count" id="conf-filter-count">
-          Showing {conferences.length} of {conferences.length}
-        </span>
-      </div>
-
-      <div class="conf-list">
-        {conferences.map((conf) => (
-          <ConferenceRow entry={conf} filterable={true} />
         ))}
       </div>
+      <span class="filter-count" id="conf-filter-count">
+        Showing {conferences.length} of {conferences.length}
+      </span>
     </div>
+
+    <table class="talks-table">
+      <tbody>
+        {conferences.map((conf) => (
+          <ConferenceRow entry={conf} filterable={true} showExtended={true} />
+        ))}
+      </tbody>
+    </table>
   </section>
 </BaseLayout>
 
 <style>
-  .conf-list {
-    border-top: 1px solid var(--border);
+  .talks-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--rule);
   }
 </style>
 
@@ -88,5 +84,25 @@ const formats = Array.from(new Set(conferences.map((c) => c.data.format)));
         counter.textContent = `Showing ${visible} of ${items.length}`;
       }
     });
+  });
+
+  // Abstract modal handlers
+  document.addEventListener('click', (event) => {
+    const openBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-open]');
+    if (openBtn) {
+      const dlg = document.getElementById(openBtn.dataset.dialogOpen || '') as HTMLDialogElement | null;
+      dlg?.showModal();
+      return;
+    }
+
+    const closeBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-close]');
+    if (closeBtn) {
+      const dlg = document.getElementById(closeBtn.dataset.dialogClose || '') as HTMLDialogElement | null;
+      dlg?.close();
+      return;
+    }
+
+    const dlg = event.target instanceof HTMLDialogElement ? event.target : null;
+    if (dlg) dlg.close();
   });
 </script>

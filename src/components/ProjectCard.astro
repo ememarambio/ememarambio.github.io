@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -11,153 +10,74 @@ const project = entry.data;
 const href = `/projects/${entry.id}`;
 ---
 
-<article class="project-card">
-  <a href={href} class="project-card__media" tabindex="-1" aria-hidden="true">
-    <img src={project.image} alt={project.imageAlt} decoding="async" class="project-card__img" />
-    <span class="project-card__status">{project.status}</span>
+<article class="media-card">
+  <a href={href} class="media-card__frame">
+    <img src={project.image} alt={project.imageAlt} decoding="async" />
+    <span class="media-card__badge">{project.status}</span>
   </a>
 
-  <div class="project-card__body">
-    <div class="project-card__meta">
-      <span>{project.period}</span>
-      <span>·</span>
-      <span>{project.affiliation}</span>
-    </div>
-
-    <h3 class="project-card__title">
-      <a href={href}>{project.title}</a>
-    </h3>
-
-    <p class="project-card__summary">{project.summary}</p>
-
-    <div class="project-card__tags">
-      {project.tags.slice(0, 3).map((tag) => (
-        <span class="badge">{tag}</span>
-      ))}
-    </div>
-
-    <a href={href} class="project-card__cta">
-      <span>Explore research</span>
-      <Icon name="arrow-right" size={14} />
-    </a>
-  </div>
+  <a href={href} class="media-card__title">{project.title}</a>
+  <p class="media-card__caption">{project.summary}</p>
 </article>
 
 <style>
-  .project-card {
+  .media-card {
     display: flex;
     flex-direction: column;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--duration-base) var(--ease),
-      box-shadow var(--duration-base) var(--ease),
-      border-color var(--duration-fast) var(--ease);
   }
 
-  .project-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--border-strong);
-  }
-
-  .project-card__media {
+  .media-card__frame {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 9.5;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 0.45rem;
     overflow: hidden;
-    background: hsl(222, 46%, 8%);
+    aspect-ratio: 16 / 9.5;
   }
 
-  .project-card__img {
+  .media-card__frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.55s var(--ease);
+    transition: transform 0.4s var(--ease);
   }
 
-  .project-card:hover .project-card__img {
-    transform: scale(1.035);
+  .media-card:hover .media-card__frame img {
+    transform: scale(1.025);
   }
 
-  .project-card__status {
+  .media-card__badge {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    padding: 0.22rem 0.62rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-radius: var(--radius-pill);
-    background: hsla(222, 48%, 8%, 0.78);
-    color: hsl(36, 92%, 68%);
-    backdrop-filter: blur(6px);
-    border: 1px solid hsla(36, 90%, 64%, 0.3);
-  }
-
-  .project-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.35rem 1.4rem 1.45rem;
-    flex: 1;
-  }
-
-  .project-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-  }
-
-  .project-card__title {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    font-weight: 500;
-    line-height: 1.25;
-  }
-
-  .project-card__title a:hover {
-    color: var(--accent);
-  }
-
-  .project-card__summary {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    line-height: 1.62;
-    margin: 0;
-    flex: 1;
-  }
-
-  .project-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.35rem;
-  }
-
-  .project-card__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.45rem;
-    font-size: var(--text-sm);
+    top: 0.65rem;
+    left: 0.65rem;
+    padding: 0.28rem 0.55rem;
+    background: rgba(39, 26, 22, 0.86);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.64rem;
     font-weight: 600;
-    color: var(--accent);
-    width: fit-content;
+    letter-spacing: 0.02em;
+    line-height: 1;
   }
 
-  .project-card__cta svg {
-    transition: transform var(--duration-fast) var(--ease);
+  .media-card__title {
+    margin-top: 0.6rem;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
   }
 
-  .project-card:hover .project-card__cta svg {
-    transform: translateX(3px);
+  .media-card__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .media-card__caption {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: var(--text-secondary);
   }
 </style>

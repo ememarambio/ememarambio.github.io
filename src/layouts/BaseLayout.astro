@@ -3,18 +3,24 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { SITE } from '../data/site';
 import Header from '../components/Header.astro';
+import ProfileSidebar from '../components/ProfileSidebar.astro';
+import RightRail from '../components/RightRail.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  isHome?: boolean;
+  showRightRail?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   ogImage = SITE.ogImage,
+  isHome = false,
+  showRightRail = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
@@ -25,7 +31,7 @@ const ogImageUrl = new URL(ogImage, SITE.url);
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={SITE.keywords.join(', ')} />
@@ -44,11 +50,11 @@ const ogImageUrl = new URL(ogImage, SITE.url);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl.href} />
 
-    <!-- Editorial Google Fonts: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Minimalist Academic Typography: Manrope + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -78,13 +84,20 @@ const ogImageUrl = new URL(ogImage, SITE.url);
 
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <Header />
-    <main id="main-content">
-      <slot />
-    </main>
-    <Footer />
+    <Header isHome={isHome} />
 
-    <!-- Global lightweight helper for copy-to-clipboard buttons (email, BibTeX, formal bio) -->
+    <div class:list={['app-shell', { 'app-shell--no-right-rail': !showRightRail }]}>
+      <ProfileSidebar isHome={isHome} />
+
+      <main id="main-content" class="app-main">
+        <slot />
+        <Footer />
+      </main>
+
+      {showRightRail && <RightRail />}
+    </div>
+
+    <!-- Global helper for copy-to-clipboard buttons (email, BibTeX, short bio) -->
     <script>
       document.addEventListener('click', async (event) => {
         const target = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-text], [data-copy-email]');
@@ -111,7 +124,7 @@ const ogImageUrl = new URL(ogImage, SITE.url);
             target.classList.remove('is-copied');
           }, 1900);
         } catch {
-          // Fallback if clipboard API is unavailable
+          // Clipboard API unavailable
         }
       });
     </script>
