@@ -1,3 +1,21 @@
+- id: wfs-2026-chiang-mai
+  date: "2026-11-19"
+  displayDate: "Nov. 2026"
+  category: "Conference"
+  title: "I presented our attention-based Shack-Hartmann wavefront sensing study at Wavefront Sensing Workshop 2026 in Chiang Mai, Thailand."
+  summary: "Presented our SPIE 2026 Vision Transformer SHWFS results on 3.5 million Subaru-pupil frames at the international workshop hosted by NARIT."
+  link: "/conferences"
+  linkLabel: "View talk"
+
+- id: google-antigravity-science-2026
+  date: "2026-11-17"
+  displayDate: "Nov. 2026"
+  category: "Award"
+  title: "I was accepted into the Google Antigravity for Science program!"
+  summary: "Selected among 10,000 scientists worldwide for 6 months of upgraded top-tier access to Google Antigravity (including Gemini 4 Argon, Gemini 4 Carbon, and the Science plugin) through May 2027 to accelerate my adaptive optics and deep learning research."
+  link: "https://antigravity.google/use-cases/science"
+  linkLabel: "Antigravity for Science"
+
 - id: spie-2026-proceedings
   date: "2026-08-19"
   displayDate: "Aug. 2026"

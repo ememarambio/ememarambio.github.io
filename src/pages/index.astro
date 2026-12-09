@@ -28,11 +28,11 @@ const timeline = await getCollection('timeline');
 ---
 
 <BaseLayout isHome={true} showRightRail={true}>
-  <!-- About (First-Person) -->
+  <!-- About -->
   <section class="home-section" id="about">
     <div class="section-heading">
       <h2>About</h2>
-      <a href="/bio" class="soft-pill" id="home-bio-pill">First-person bio &rarr;</a>
+      <a href="/bio" class="soft-pill" id="home-bio-pill">Full bio &rarr;</a>
     </div>
 
     <p class="about-lead">
@@ -52,7 +52,7 @@ const timeline = await getCollection('timeline');
         <img src="/images/logos/subaru.png" alt="Subaru Telescope logo" class="inline-logo" />
         <a href={SITE.links.subaru} target="_blank" rel="noopener noreferrer" class="text-link">Subaru Telescope</a>
       </span>,
-      supported through the{' '}
+      under the supervision of Prof. Yosuke Minowa and supported through the{' '}
       <span class="inline-org inline-org--nowrap">
         <img src="/images/logos/jst.svg" alt="JST logo" class="inline-logo inline-logo--chip" />
         <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>

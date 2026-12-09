@@ -4,7 +4,7 @@
   role: "Ph.D. Student & Special Researcher — Astronomical Science Program"
   organization: "SOKENDAI & National Astronomical Observatory of Japan (NAOJ)"
   location: "Mitaka, Tokyo, Japan"
-  description: "I am developing Vision Transformer architectures for multi-Shack-Hartmann wavefront reconstruction and AO telemetry-assisted data reduction for ULTIMATE-Subaru."
+  description: "I am developing Vision Transformer architectures for multi-Shack-Hartmann wavefront reconstruction and AO telemetry-assisted data reduction for ULTIMATE-Subaru (Advisor: Prof. Yosuke Minowa)."
   logos:
     - "/images/logos/sokendai.png"
     - "/images/logos/naoj.png"

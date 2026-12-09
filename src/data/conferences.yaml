@@ -1,3 +1,24 @@
+- id: wfs-2026-chiang-mai
+  date: "2026-11-19"
+  displayDate: "Nov 19, 2026"
+  year: 2026
+  format: "Oral"
+  selected: true
+  title: "Performance of attention-based models in Shack-Hartmann wavefront sensor measurements"
+  event: "Wavefront Sensing Workshop 2026 (NARIT)"
+  location: "Chiang Mai, Thailand"
+  affiliation: "SOKENDAI / NAOJ"
+  notes: "I presented our SPIE 2026 Vision Transformer Shack-Hartmann wavefront sensing study at NARIT’s Wavefront Sensing Workshop 2026 in Chiang Mai, sharing our 3.5M-frame Subaru-pupil benchmarks and discussing attention-based reconstruction for ULTIMATE-Subaru."
+  photo: "/images/talks/wfs2026.jpg"
+  photoAlt: "Presenting 'Performance of attention-based models in Shack-Hartmann wavefront sensor measurements' at Wavefront Sensing Workshop 2026 in Chiang Mai, Thailand"
+  links:
+    - label: "Workshop Website"
+      url: "https://indico.narit.or.th/event/230/"
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3101171"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-vit-shwfs"
+
 - id: spie-2026-vit-shwfs
   date: "2026-06-15"
   displayDate: "Jun 2026"

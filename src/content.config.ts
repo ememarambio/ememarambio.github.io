@@ -97,6 +97,8 @@ const conferences = defineCollection({
     location: z.string(),
     affiliation: z.string(),
     notes: z.string().optional(),
+    photo: z.string().optional(),
+    photoAlt: z.string().optional(),
     links: z
       .array(
         z.object({

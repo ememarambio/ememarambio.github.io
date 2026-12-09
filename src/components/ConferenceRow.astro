@@ -68,6 +68,11 @@ function isExternal(url: string): boolean {
       </div>
 
       <div class="talk-abstract-dialog__body">
+        {conf.photo && (
+          <figure class="talk-abstract-dialog__photo">
+            <img src={conf.photo} alt={conf.photoAlt || conf.title} decoding="async" />
+          </figure>
+        )}
         <p class="talk-abstract-dialog__event">
           <strong>Event:</strong> {conf.event}
         </p>
@@ -222,6 +227,21 @@ function isExternal(url: string): boolean {
     margin-top: 1rem;
     font-size: 0.93rem;
     line-height: 1.65;
+  }
+
+  .talk-abstract-dialog__photo {
+    margin: 0 0 1rem;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--cream);
+  }
+
+  .talk-abstract-dialog__photo img {
+    width: 100%;
+    max-height: 20rem;
+    object-fit: cover;
+    object-position: center 40%;
   }
 
   .talk-abstract-dialog__event,
