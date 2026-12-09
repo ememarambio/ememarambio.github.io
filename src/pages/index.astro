@@ -173,24 +173,14 @@ const timeline = await getCollection('timeline');
     </div>
   </section>
 
-  <!-- Background & Miscellaneous -->
+  <!-- Background -->
   <section class="home-section" id="background">
     <div class="section-heading">
-      <h2>Background &amp; Miscellaneous</h2>
+      <h2>Background</h2>
       <a href="/bio" class="soft-pill">Read full bio &rarr;</a>
     </div>
 
     <Timeline items={timeline} />
-
-    <div class="misc-note">
-      <h3>Miscellaneous</h3>
-      <p>
-        I enjoy hands-on optical bench alignment as much as training attention models on millions
-        of wavefront frames. Outside the lab, I care deeply about building long-term astronomical
-        instrumentation bridges between Chile and Japan. Always happy to grab a coffee in Mitaka
-        or Santiago!
-      </p>
-    </div>
   </section>
 </BaseLayout>
 
@@ -244,22 +234,6 @@ const timeline = await getCollection('timeline');
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-  }
-
-  .misc-note {
-    margin-top: 1.4rem;
-  }
-
-  .misc-note h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .misc-note p {
-    font-size: 0.96rem;
-    line-height: 1.72;
-    max-width: 74ch;
-    color: var(--text-secondary);
   }
 
   @media screen and (max-width: 680px) {
