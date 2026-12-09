@@ -17,6 +17,7 @@ const publications = defineCollection({
     doi: z.string().optional(),
     image: z.string(),
     imageAlt: z.string(),
+    imageFit: z.enum(['cover', 'contain']).default('cover'),
     summary: z.string(),
     abstract: z.string(),
     keywords: z.array(z.string()).default([]),

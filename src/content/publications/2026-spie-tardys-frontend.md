@@ -15,8 +15,8 @@ category: "conference"
 firstAuthor: true
 featured: true
 doi: "10.1117/12.3104617"
-image: "/images/pub/tardys-ao.jpg"
-imageAlt: "TARdYS adaptive optics fiber-coupling front-end bench"
+image: "/images/pub/tardys-optical-path.png"
+imageAlt: "Laboratory prototype of the TARdYS adaptive optics front-end showing the folded optical beam path on the optical bench"
 summary: "Presents the optical, opto-mechanical, and 64-actuator adaptive optics front-end design coupling starlight from the 6.5 m TAO telescope into the 0.4″ multimode fiber of TARdYS."
 abstract: "The TAO AIUC high Resolution (d) Y-band Spectrograph (TARdYS) is a high-resolution (R ≈ 60,000) fiber-fed instrument operating in the 0.843–1.117 μm near-infrared spectral range, developed to measure the radial velocities of cool stars for exoplanet detection. The instrument will be installed on the University of Tokyo Atacama Observatory (TAO) telescope at the summit of Cerro Chajnantor in northern Chile. In this paper, the optical and opto-mechanical design of the TARdYS front-end, along with adaptive optics simulation is presented. The interface couples the stellar light into a 50 μm (0.4″ on-sky) multimode optical fiber. To minimize transmission losses, the front-end incorporates a custom folded optical layout utilizing commercial off-the-shelf components, and a 64-actuator deformable mirror with an integrated tip-tilt stage. The fact that differential atmospheric refraction is highly suppressed across the Y-band is shown, justifying the omission of an atmospheric dispersion corrector. Finite element analysis of the mechanical interface structure designed for the telescope's lower bent-Cassegrain focus is presented. End-to-end adaptive optics simulations predict an encircled energy of 46.26% within the 0.4″ fiber core. Finally, we report on the current status of the laboratory prototype for further validation and testing."
 keywords:

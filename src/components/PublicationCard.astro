@@ -22,7 +22,12 @@ function isSelf(author: string): boolean {
   data-category={pub.category}
   data-first-author={String(pub.firstAuthor)}
 >
-  <a href={detailUrl} class="pub-thumb" tabindex="-1" aria-hidden="true">
+  <a
+    href={detailUrl}
+    class:list={['pub-thumb', { 'pub-thumb--contain': pub.imageFit === 'contain' }]}
+    tabindex="-1"
+    aria-hidden="true"
+  >
     <img src={pub.image} alt={pub.imageAlt} decoding="async" />
   </a>
 
@@ -121,19 +126,28 @@ function isSelf(author: string): boolean {
 
   .pub-thumb {
     display: block;
-    flex: 0 0 9.75rem;
-    width: 9.75rem;
+    flex: 0 0 10.75rem;
+    width: 10.75rem;
     border: 1px solid var(--rule);
     border-radius: 0.25rem;
     overflow: hidden;
     background: var(--cream);
   }
 
+  .pub-thumb--contain {
+    background: #ffffff;
+    padding: 0.25rem;
+  }
+
   .pub-thumb img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
     transition: opacity var(--duration-fast) var(--ease);
+  }
+
+  .pub-thumb--contain img {
+    object-fit: contain;
   }
 
   .pub-row:hover .pub-thumb img {
