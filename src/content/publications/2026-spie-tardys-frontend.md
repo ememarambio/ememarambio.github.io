@@ -13,7 +13,7 @@ date: 2026-08-19
 year: 2026
 category: "conference"
 firstAuthor: true
-featured: true
+featured: false
 doi: "10.1117/12.3104617"
 image: "/images/pub/tardys-optical-path.png"
 imageAlt: "Laboratory prototype of the TARdYS adaptive optics front-end showing the folded optical beam path on the optical bench"

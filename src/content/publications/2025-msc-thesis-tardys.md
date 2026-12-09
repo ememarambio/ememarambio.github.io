@@ -8,7 +8,7 @@ date: 2025-09-01
 year: 2025
 category: "thesis"
 firstAuthor: true
-featured: true
+featured: false
 doi: "10.7764/tesisUC/ING/107417"
 image: "/images/pub/opticalsetup.jpg"
 imageAlt: "Laboratory optical bench setup of the TARdYS adaptive optics front-end prototype at AIUC"

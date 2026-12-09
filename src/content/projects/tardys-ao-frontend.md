@@ -7,8 +7,8 @@ period: "2023 — 2026"
 affiliation: "UC Chile (AIUC) · University of Tokyo (TAO)"
 order: 2
 featured: true
-image: "/images/projects/tardys-observatory.jpg"
-imageAlt: "High-altitude astronomical observatory dome on an arid Atacama peak under deep twilight stars"
+image: "/images/projects/tao-observatory.jpg"
+imageAlt: "Summit facility and 6.5 m telescope enclosure of the University of Tokyo Atacama Observatory (TAO) atop Cerro Chajnantor (5,640 m). Credit: TAO Project, The University of Tokyo."
 tags:
   - "TARdYS"
   - "TAO 6.5 m"
