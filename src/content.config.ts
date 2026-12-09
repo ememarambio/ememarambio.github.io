@@ -114,6 +114,7 @@ const timeline = defineCollection({
   loader: file('src/data/timeline.yaml'),
   schema: z.object({
     id: z.string(),
+    order: z.number(),
     period: z.string(),
     kind: z.enum(['Education', 'Research', 'Fellowship']),
     role: z.string(),

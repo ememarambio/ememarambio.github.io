@@ -9,9 +9,8 @@ interface Props {
 const { isHome = false } = Astro.props;
 const pathname = Astro.url.pathname;
 
-function isRouteActive(href: string, section: string): boolean {
-  if (isHome) return section === 'about';
-  if (href.startsWith('/#')) return false;
+function isRouteActive(href: string): boolean {
+  if (href === '/') return isHome || pathname === '/' || pathname === '';
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 ---
@@ -22,12 +21,11 @@ function isRouteActive(href: string, section: string): boolean {
 
     <ul class="top-nav__list">
       {SITE.nav.map((item) => {
-        const href = isHome && 'homeAnchor' in item && item.homeAnchor ? item.homeAnchor : item.href;
-        const active = isRouteActive(item.href, item.section);
+        const active = isRouteActive(item.href);
         return (
           <li>
             <a
-              href={href}
+              href={item.href}
               data-nav-section={item.section}
               class:list={['top-nav__link', { active }]}
               aria-current={active ? 'page' : undefined}
@@ -193,37 +191,4 @@ function isRouteActive(href: string, section: string): boolean {
       next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
     );
   });
-
-  // Scroll-spy for home page section anchors
-  const homeLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.top-nav__link[href^="#"]'));
-  if (homeLinks.length > 0) {
-    const sectionMap = new Map<string, HTMLAnchorElement>();
-    homeLinks.forEach((link) => {
-      const id = link.getAttribute('href')?.slice(1);
-      if (id) sectionMap.set(id, link);
-    });
-
-    const sections = Array.from(sectionMap.keys())
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    const setActive = (id: string) => {
-      homeLinks.forEach((l) => l.classList.remove('active'));
-      sectionMap.get(id)?.classList.add('active');
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-22% 0px -62% 0px', threshold: 0 }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-  }
 </script>

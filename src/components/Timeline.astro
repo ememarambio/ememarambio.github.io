@@ -6,10 +6,11 @@ interface Props {
 }
 
 const { items } = Astro.props;
+const sortedItems = [...items].sort((a, b) => a.data.order - b.data.order);
 ---
 
 <ol class="timeline-list">
-  {items.map((entry) => {
+  {sortedItems.map((entry) => {
     const item = entry.data;
     const logos = item.logos && item.logos.length > 0 ? item.logos : item.logo ? [item.logo] : [];
     const logoClass = (src: string) => [

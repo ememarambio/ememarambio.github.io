@@ -54,7 +54,22 @@ const { isHome = false } = Astro.props;
           aria-label="SciX"
           title={`SciX (orcid:"${SITE.links.orcidId}")`}
         >
-          <Icon name="scix" size={18} />
+          <img
+            src="/images/logos/scix-light.svg"
+            alt=""
+            width="19"
+            height="19"
+            class="scix-icon scix-icon--light"
+            aria-hidden="true"
+          />
+          <img
+            src="/images/logos/scix-dark.svg"
+            alt=""
+            width="19"
+            height="19"
+            class="scix-icon scix-icon--dark"
+            aria-hidden="true"
+          />
         </a>
       </li>
       <li>
@@ -215,6 +230,25 @@ const { isHome = false } = Astro.props;
   .profile-email-btn:hover {
     opacity: 0.65;
     transform: translateY(-1px);
+  }
+
+  .scix-icon {
+    width: 19px;
+    height: 19px;
+    display: block;
+    object-fit: contain;
+  }
+
+  .scix-icon--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .scix-icon--light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .scix-icon--dark {
+    display: block;
   }
 
   .profile-email-line {

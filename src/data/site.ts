@@ -47,11 +47,11 @@ export const SITE = {
     utokyoIoa: 'https://www.ioa.s.u-tokyo.ac.jp/index.html',
   },
   nav: [
-    { label: 'About', href: '/#about', homeAnchor: '#about', section: 'about' },
-    { label: 'Talks', href: '/conferences', homeAnchor: '#talks', section: 'talks' },
-    { label: 'Publications', href: '/publications', homeAnchor: '#publications', section: 'publications' },
-    { label: 'Projects', href: '/projects', homeAnchor: '#projects', section: 'projects' },
-    { label: 'News', href: '/news', homeAnchor: '#news', section: 'news' },
+    { label: 'About', href: '/', section: 'about' },
+    { label: 'Talks', href: '/conferences', section: 'talks' },
+    { label: 'Publications', href: '/publications', section: 'publications' },
+    { label: 'Projects', href: '/projects', section: 'projects' },
+    { label: 'News', href: '/news', section: 'news' },
     { label: 'Bio', href: '/bio', section: 'bio' },
   ],
 } as const;

@@ -1,4 +1,5 @@
 - id: sokendai-phd
+  order: 1
   period: "Oct 2025 — Present"
   kind: "Education"
   role: "Ph.D. Student & Special Researcher — Astronomical Science Program"
@@ -11,6 +12,7 @@
   url: "https://guas-astronomy.jp/eng/index.html"
 
 - id: jst-spring
+  order: 2
   period: "2025 — Present"
   kind: "Fellowship"
   role: "JST SPRING Fellowship Recipient"
@@ -22,6 +24,7 @@
   url: "https://www.jst.go.jp/jisedai/spring/en/index.html"
 
 - id: uc-msc
+  order: 3
   period: "Mar 2023 — Sep 2025"
   kind: "Education"
   role: "M.Sc. in Engineering Sciences (Electrical Engineering)"
@@ -34,6 +37,7 @@
   url: "https://www.aiuc.puc.cl"
 
 - id: utokyo-ioa-internship
+  order: 4
   period: "2024"
   kind: "Research"
   role: "Visiting Research Intern — Adaptive Optics Systems"
@@ -45,6 +49,7 @@
   url: "https://www.ioa.s.u-tokyo.ac.jp/index.html"
 
 - id: uc-bsc
+  order: 5
   period: "Mar 2017 — Jul 2022"
   kind: "Education"
   role: "B.Sc. in Astronomy"
