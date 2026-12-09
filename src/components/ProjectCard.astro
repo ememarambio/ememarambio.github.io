@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const project = entry.data;
+const href = `/projects/${entry.id}`;
+---
+
+<article class="media-card">
+  <a href={href} class="media-card__frame">
+    <img src={project.image} alt={project.imageAlt} decoding="async" />
+    <span class="media-card__badge">{project.status}</span>
+  </a>
+
+  <a href={href} class="media-card__title">{project.title}</a>
+  <p class="media-card__caption">{project.summary}</p>
+</article>
+
+<style>
+  .media-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .media-card__frame {
+    position: relative;
+    display: block;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 0.45rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9.5;
+  }
+
+  .media-card__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .media-card:hover .media-card__frame img {
+    transform: scale(1.025);
+  }
+
+  .media-card__badge {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    padding: 0.28rem 0.55rem;
+    background: rgba(39, 26, 22, 0.86);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .media-card__title {
+    margin-top: 0.6rem;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .media-card__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .media-card__caption {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: var(--text-secondary);
+  }
+</style>

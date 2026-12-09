@@ -1,0 +1,86 @@
+- id: wfs-2026-chiang-mai
+  date: "2026-11-19"
+  displayDate: "Nov 19, 2026"
+  year: 2026
+  format: "Oral"
+  selected: true
+  title: "Performance of attention-based models in Shack-Hartmann wavefront sensor measurements"
+  event: "Wavefront Sensing Workshop 2026 (NARIT)"
+  location: "Chiang Mai, Thailand"
+  affiliation: "SOKENDAI / NAOJ"
+  notes: "I presented our SPIE 2026 Vision Transformer Shack-Hartmann wavefront sensing study at NARIT’s Wavefront Sensing Workshop 2026 in Chiang Mai, sharing our 3.5M-frame Subaru-pupil benchmarks and discussing attention-based reconstruction for ULTIMATE-Subaru."
+  photo: "/images/talks/wfs2026.jpg"
+  photoAlt: "Presenting 'Performance of attention-based models in Shack-Hartmann wavefront sensor measurements' at Wavefront Sensing Workshop 2026 in Chiang Mai, Thailand"
+  links:
+    - label: "Workshop Website"
+      url: "https://indico.narit.or.th/event/230/"
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3101171"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-vit-shwfs"
+
+- id: spie-2026-vit-shwfs
+  date: "2026-06-15"
+  displayDate: "Jun 2026"
+  year: 2026
+  format: "Poster"
+  selected: true
+  title: "Performance of attention-based deep-learning models in Shack-Hartmann wavefront sensor measurements"
+  event: "SPIE Astronomical Telescopes + Instrumentation (Adaptive Optics Systems X)"
+  location: "Copenhagen, Denmark"
+  affiliation: "SOKENDAI / NAOJ"
+  notes: "I benchmarked a custom Vision Transformer (with rotary positional embeddings, register tokens, and a cross-attention decoder) against a U-Net and a classical MAP linear reconstructor across 3.5 million open-loop Subaru-pupil simulation pairs spanning 8×8 to 32×32 subapertures."
+  links:
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3101171"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-vit-shwfs"
+
+- id: spie-2026-tardys-frontend
+  date: "2026-06-15"
+  displayDate: "Jun 2026"
+  year: 2026
+  format: "Poster"
+  selected: true
+  title: "Optical and opto-mechanical design of the TAO AIUC high resolution Y-band spectrograph front-end"
+  event: "SPIE Astronomical Telescopes + Instrumentation (Adaptive Optics Systems X)"
+  location: "Copenhagen, Denmark"
+  affiliation: "SOKENDAI / NAOJ / UC Chile (AIUC)"
+  notes: "I presented our folded optical layout, finite-element structural design for TAO’s lower bent-Cassegrain focus, 64-actuator AO simulations predicting 46.26% encircled energy into the 0.4″ fiber, and laboratory prototype."
+  links:
+    - label: "View Poster"
+      url: "https://www.spiedigitallibrary.org/Proceedings/ViewPoster?urlId=10.1117%2F12.3104617"
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3104617"
+    - label: "Paper Details"
+      url: "/publications/2026-spie-tardys-frontend"
+
+- id: astroinst-2025-tardys
+  date: "2025-11-10"
+  displayDate: "Nov 10, 2025"
+  year: 2025
+  format: "Oral"
+  selected: true
+  title: "The telescope interface for the Tao-Aiuc high Resolution Y-band Spectrograph (TARdYS)"
+  event: "Optical & Infrared Astronomical Instrumentation Workshop 2025"
+  location: "Kyoto Sangyo University, Kyoto, Japan"
+  affiliation: "SOKENDAI"
+  notes: "Contributed oral talk (Session: Instruments & Projects III, Talk #12) presenting the opto-mechanical design and closed-loop adaptive optics fiber-coupling test bench for TARdYS."
+  links:
+    - label: "Workshop Program"
+      url: "https://subarutelescope.org/staff/ono/astroinst2025/"
+
+- id: chile-japan-forum-2025-tardys
+  date: "2025-09-30"
+  displayDate: "Sep 30, 2025"
+  year: 2025
+  format: "Oral"
+  selected: true
+  title: "TARdYS exoplanet hunter: current status"
+  event: "Chile–Japan Academic Forum 2025 (Workshop 1)"
+  location: "Kyoto University, Kyoto, Japan"
+  affiliation: "UC Chile (AIUC) / SOKENDAI"
+  notes: "Oral presentation in Session 4 highlighting our Chile–Japan instrumentation collaboration between AIUC (UC Chile) and the University of Tokyo Atacama Observatory (TAO)."
+  links:
+    - label: "Forum Program"
+      url: "https://eventos.cmm.uchile.cl/chilejapanforum2025/program/w1/index.html"

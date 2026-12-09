@@ -1,0 +1,235 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const publications = await getCollection('publications');
+  return publications.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const pub = entry.data;
+const { Content } = await render(entry);
+
+function isSelf(author: string): boolean {
+  return author.toLowerCase().includes('marambio');
+}
+---
+
+<BaseLayout title={`${pub.title} — ${SITE.name}`} description={pub.summary} ogImage={pub.image}>
+  <article>
+    <header class="page-header">
+      <a href="/publications" class="back-link">&larr; Back to Publications</a>
+
+      <div class="detail-badges">
+        <span class="conf-badge">{pub.venueShort}</span>
+        {pub.firstAuthor && <span class="conf-badge">First Author</span>}
+      </div>
+
+      <h1 class="detail-title">{pub.title}</h1>
+
+      <p class="detail-authors">
+        {pub.authors.map((author, index) => (
+          <>
+            {isSelf(author) ? <strong>{author}</strong> : author}
+            {index < pub.authors.length - 1 && ', '}
+          </>
+        ))}
+      </p>
+
+      <p class="detail-venue">
+        {pub.venue}
+        {pub.doi && (
+          <>
+            {' · '}
+            <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="text-link">
+              doi:{pub.doi}
+            </a>
+          </>
+        )}
+      </p>
+
+      <div class="detail-actions">
+        {pub.links.scix && (
+          <a href={pub.links.scix} target="_blank" rel="noopener noreferrer" class="soft-pill">
+            View on SciX ↗
+          </a>
+        )}
+        {pub.links.paper && (
+          <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="soft-pill">
+            {pub.category === 'thesis' ? 'Bibliotecas UC (DOI) ↗' : 'Read Paper ↗'}
+          </a>
+        )}
+        {pub.links.pdf && (
+          <a href={pub.links.pdf} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            Download PDF ↗
+          </a>
+        )}
+        {pub.links.poster && (
+          <a href={pub.links.poster} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            Poster ↗
+          </a>
+        )}
+        {pub.links.arxiv && (
+          <a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            arXiv ↗
+          </a>
+        )}
+        {pub.links.code && (
+          <a href={pub.links.code} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            Code ↗
+          </a>
+        )}
+        <button
+          type="button"
+          class="lowkey-btn"
+          id="detail-copy-bibtex"
+          data-copy-text={pub.bibtex.trim()}
+          data-copied-label="BibTeX copied!"
+        >
+          <span data-copy-label>Copy BibTeX</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="home-section">
+      <figure class="pub-hero-fig">
+        <img
+          src={pub.image}
+          alt={pub.imageAlt}
+          class:list={['pub-hero-fig__img', { 'pub-hero-fig__img--diagram': pub.imageFit === 'contain' }]}
+        />
+        <figcaption class="pub-hero-fig__caption">{pub.imageAlt}</figcaption>
+      </figure>
+
+      <h2>Abstract</h2>
+      <p class="abstract-text">{pub.abstract}</p>
+
+      {pub.keywords.length > 0 && (
+        <div class="keyword-list">
+          {pub.keywords.map((kw) => (
+            <span class="conf-badge">{kw}</span>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section class="home-section prose">
+      <Content />
+    </section>
+
+    <section class="home-section">
+      <div class="section-heading">
+        <h2>BibTeX Citation</h2>
+        <button
+          type="button"
+          class="lowkey-btn"
+          id="citation-copy-bibtex"
+          data-copy-text={pub.bibtex.trim()}
+          data-copied-label="Copied!"
+        >
+          <span data-copy-label>Copy BibTeX</span>
+        </button>
+      </div>
+      <div class="bibtex-box">
+        <pre><code>{pub.bibtex.trim()}</code></pre>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .detail-title {
+    margin-bottom: 0.65rem;
+  }
+
+  .detail-authors {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.35rem;
+  }
+
+  .detail-authors strong {
+    color: var(--text);
+  }
+
+  .detail-venue {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0 0 1.05rem;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pub-hero-fig {
+    margin: 0 0 1.5rem;
+    max-width: 48rem;
+  }
+
+  .pub-hero-fig__img {
+    width: 100%;
+    height: auto;
+    max-height: 28rem;
+    object-fit: contain;
+    border-radius: 0.45rem;
+    border: 1px solid var(--rule);
+    background: var(--cream);
+  }
+
+  .pub-hero-fig__img--diagram {
+    background: #ffffff;
+    padding: 0.55rem;
+  }
+
+  .pub-hero-fig__caption {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .abstract-text {
+    margin-top: 0.65rem;
+    font-size: 0.98rem;
+    line-height: 1.74;
+    color: var(--text-secondary);
+    max-width: 74ch;
+  }
+
+  .keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+</style>

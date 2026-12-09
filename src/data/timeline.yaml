@@ -1,0 +1,56 @@
+- id: sokendai-phd
+  period: "Oct 2025 — Present"
+  kind: "Education"
+  role: "Ph.D. Student & Special Researcher — Astronomical Science Program"
+  organization: "SOKENDAI & National Astronomical Observatory of Japan (NAOJ)"
+  location: "Mitaka, Tokyo, Japan"
+  description: "I am developing Vision Transformer architectures for multi-Shack-Hartmann wavefront reconstruction and AO telemetry-assisted data reduction for ULTIMATE-Subaru (Advisor: Prof. Yosuke Minowa)."
+  logos:
+    - "/images/logos/sokendai.png"
+    - "/images/logos/naoj.png"
+  url: "https://guas-astronomy.jp/eng/index.html"
+
+- id: jst-spring
+  period: "2025 — Present"
+  kind: "Fellowship"
+  role: "JST SPRING Fellowship Recipient"
+  organization: "Japan Science and Technology Agency (JST)"
+  location: "Tokyo, Japan"
+  description: "Doctoral research fellowship supporting my AI-driven adaptive optics and instrumentation research at SOKENDAI and NAOJ."
+  logos:
+    - "/images/logos/jst.svg"
+  url: "https://www.jst.go.jp/jisedai/spring/en/index.html"
+
+- id: uc-msc
+  period: "Mar 2023 — Sep 2025"
+  kind: "Education"
+  role: "M.Sc. in Engineering Sciences (Electrical Engineering)"
+  organization: "Pontificia Universidad Católica de Chile · Center of Astro-Engineering (AIUC)"
+  location: "Santiago, Chile"
+  description: "I designed, built, and tested an adaptive-optics fiber-feeding telescope interface for the TARdYS high-resolution Y-band spectrograph (Advisor: Prof. Leonardo Vanzi)."
+  logos:
+    - "/images/logos/uc.svg"
+    - "/images/logos/aiuc.png"
+  url: "https://www.aiuc.puc.cl"
+
+- id: utokyo-ioa-internship
+  period: "2024"
+  kind: "Research"
+  role: "Visiting Research Intern — Adaptive Optics Systems"
+  organization: "Institute of Astronomy (IoA), The University of Tokyo"
+  location: "Mitaka, Tokyo, Japan"
+  description: "Hands-on internship building adaptive optics optical benches and strengthening Chile–Japan instrumentation ties for the 6.5 m TAO telescope."
+  logos:
+    - "/images/logos/utokyo.svg"
+  url: "https://www.ioa.s.u-tokyo.ac.jp/index.html"
+
+- id: uc-bsc
+  period: "Mar 2017 — Jul 2022"
+  kind: "Education"
+  role: "B.Sc. in Astronomy"
+  organization: "Pontificia Universidad Católica de Chile (UC Chile)"
+  location: "Santiago, Chile"
+  description: "Undergraduate training in astrophysics and astronomical instrumentation, focusing on high-resolution spectrographs and optical design."
+  logos:
+    - "/images/logos/uc.svg"
+  url: "https://www.uc.cl/en"

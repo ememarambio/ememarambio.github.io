@@ -1,15 +1,32 @@
-# Xiuming Zhang's Homepage
+# Matías Marambio-Jiménez — Academic Portfolio (`pudu.space`)
 
-Modified from [the Read Only template](https://html5up.net/read-only) of
-[HTML5 UP](https://html5up.net/), licensed generously under
-[Creative Commons Attribution 3.0 License](https://creativecommons.org/licenses/by/3.0/).
+Built with [Astro](https://astro.build) and deployed to GitHub Pages at [pudu.space](https://pudu.space).
 
-## What It Looks Like
+## Local Development
 
-See it in action [here](https://xiuming.info).
+```bash
+npm install
+npm run dev
+```
 
-## Usage
+Build and preview the production site locally:
 
-Please feel free to use this for your homepage, but on your page, please
-attribute the source to [my homepage](https://xiuming.info)
-and [HTML5 UP](https://html5up.net/).
+```bash
+npm run build
+npm run preview
+```
+
+## Updating Content
+
+All content is managed through Astro Content Collections so you never have to edit page layouts to add new items:
+
+- **Publications** — Add a new Markdown file in `src/content/publications/` (includes authors, venue, year, DOI/links, abstract, and copyable BibTeX; automatically generates a detail page at `/publications/<slug>`).
+- **Research & Projects** — Add a new Markdown file in `src/content/projects/` (automatically generates a detail page at `/projects/<slug>`).
+- **News** — Add an entry to `src/data/news.yaml`.
+- **Conferences & Talks** — Add an entry to `src/data/conferences.yaml`.
+- **Education, Research & Grants** — Edit `src/data/timeline.yaml`.
+- **Profile & Links** — Edit `src/data/site.ts`.
+
+## GitHub Pages Deployment
+
+After merging into `main`, go to **Repository Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` automatically builds and deploys Astro to `pudu.space` (preserving `public/CNAME`).

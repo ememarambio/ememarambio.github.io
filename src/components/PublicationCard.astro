@@ -1,0 +1,270 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+  filterable?: boolean;
+  showDrawer?: boolean;
+}
+
+const { entry, filterable = false, showDrawer = false } = Astro.props;
+const pub = entry.data;
+const detailUrl = `/publications/${entry.id}`;
+
+function isSelf(author: string): boolean {
+  return author.toLowerCase().includes('marambio');
+}
+---
+
+<article
+  class="pub-row"
+  data-filter-item={filterable ? 'publications' : undefined}
+  data-category={pub.category}
+  data-first-author={String(pub.firstAuthor)}
+>
+  <a
+    href={detailUrl}
+    class:list={['pub-thumb', { 'pub-thumb--contain': pub.imageFit === 'contain' }]}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img src={pub.image} alt={pub.imageAlt} decoding="async" />
+  </a>
+
+  <div class="pub-inner">
+    <div class="pub-meta-row">
+      <span class="conf-badge">{pub.venueShort}</span>
+
+      <div class="pub-links">
+        {pub.links.scix && (
+          <a href={pub.links.scix} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            scix
+          </a>
+        )}
+        {pub.links.paper && (
+          <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            {pub.category === 'thesis' ? 'bibliotecas uc' : 'paper'}
+          </a>
+        )}
+        {pub.links.pdf && (
+          <a href={pub.links.pdf} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            pdf
+          </a>
+        )}
+        {pub.links.poster && (
+          <a href={pub.links.poster} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            poster
+          </a>
+        )}
+        {pub.links.arxiv && (
+          <a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            arxiv
+          </a>
+        )}
+        {pub.links.code && (
+          <a href={pub.links.code} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            code
+          </a>
+        )}
+        <a href={detailUrl} class="lowkey-btn">
+          details
+        </a>
+        <button
+          type="button"
+          class="lowkey-btn"
+          data-copy-text={pub.bibtex.trim()}
+          data-copied-label="copied!"
+        >
+          <span data-copy-label>bibtex</span>
+        </button>
+      </div>
+    </div>
+
+    <a href={detailUrl} class="publication-title">{pub.title}</a>
+
+    <p class="publication-authors">
+      {pub.authors.map((author, index) => (
+        <>
+          {isSelf(author) ? <strong>{author}</strong> : author}
+          {index < pub.authors.length - 1 && ', '}
+        </>
+      ))}
+    </p>
+
+    <p class="publication-venue">{pub.venue}</p>
+
+    {showDrawer && (
+      <details class="pub-drawer">
+        <summary class="pub-drawer__toggle">
+          <span class="pub-drawer__closed">Show Abstract &amp; BibTeX</span>
+          <span class="pub-drawer__open">Hide Abstract &amp; BibTeX</span>
+        </summary>
+        <div class="pub-drawer__body">
+          <p class="pub-drawer__abstract"><strong>Abstract:</strong> {pub.abstract}</p>
+          <div class="bibtex-box">
+            <pre><code>{pub.bibtex.trim()}</code></pre>
+          </div>
+        </div>
+      </details>
+    )}
+  </div>
+</article>
+
+<style>
+  .pub-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.35rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pub-row:first-child {
+    padding-top: 0.4rem;
+  }
+
+  .pub-thumb {
+    display: block;
+    flex: 0 0 10.75rem;
+    width: 10.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .pub-thumb--contain {
+    background: #ffffff;
+    padding: 0.25rem;
+  }
+
+  .pub-thumb img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+
+  .pub-thumb--contain img {
+    object-fit: contain;
+  }
+
+  .pub-row:hover .pub-thumb img {
+    opacity: 0.9;
+  }
+
+  .pub-inner {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.65rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .publication-title {
+    display: block;
+    font-size: 1.06rem;
+    font-weight: 500;
+    line-height: 1.42;
+    color: var(--text);
+    margin-bottom: 0.28rem;
+  }
+
+  .publication-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .publication-authors {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 0.2rem;
+  }
+
+  .publication-authors strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .publication-venue {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .pub-drawer {
+    margin-top: 0.55rem;
+  }
+
+  .pub-drawer__toggle {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    list-style: none;
+  }
+
+  .pub-drawer__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .pub-drawer__toggle:hover {
+    color: var(--text);
+  }
+
+  .pub-drawer__open {
+    display: none;
+  }
+
+  .pub-drawer[open] .pub-drawer__closed {
+    display: none;
+  }
+
+  .pub-drawer[open] .pub-drawer__open {
+    display: inline;
+  }
+
+  .pub-drawer__body {
+    margin-top: 0.75rem;
+  }
+
+  .pub-drawer__abstract {
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 736px) {
+    .pub-row {
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pub-thumb {
+      width: 100%;
+      max-width: 18rem;
+      flex: none;
+    }
+
+    .pub-thumb img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

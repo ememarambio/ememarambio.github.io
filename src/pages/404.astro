@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Page Not Found — ${SITE.name}`} description="The requested page could not be found.">
+  <section class="home-section not-found">
+    <h1>Object Not Found in Field of View (404)</h1>
+    <p>
+      The page you requested may have moved during the site upgrade. You can return to my
+      homepage or browse my publications and talks directly.
+    </p>
+    <div class="not-found__actions">
+      <a href="/" class="soft-pill">&larr; Back to Home</a>
+      <a href="/publications" class="lowkey-btn lowkey-btn--normal">Publications</a>
+      <a href="/conferences" class="lowkey-btn lowkey-btn--normal">Conferences</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block: 2.5rem;
+  }
+
+  .not-found p {
+    max-width: 56ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.4rem;
+  }
+</style>

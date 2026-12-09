@@ -1,0 +1,509 @@
+---
+interface ResearchNode {
+  id: string;
+  label: string;
+  title: string;
+  meta: string;
+  summary: string;
+  href: string;
+  theme: 'ai' | 'inst';
+  x: number;
+  y: number;
+  above?: boolean;
+}
+
+const nodes: ResearchNode[] = [
+  {
+    id: 'vit-shwfs',
+    label: "ViT SHWFS\n(SPIE '26)",
+    title: 'Attention-Based Wavefront Reconstruction',
+    meta: 'SPIE 2026 · Wavefront AI',
+    summary: 'Custom Vision Transformer (RoPE + register tokens) outperforming U-Net & MAP across 3.5M Subaru SHWFS frames.',
+    href: '/publications/2026-spie-vit-shwfs',
+    theme: 'ai',
+    x: 24,
+    y: 30,
+    above: true,
+  },
+  {
+    id: 'ultimate',
+    label: 'ULTIMATE-\nSubaru',
+    title: 'ULTIMATE-Subaru Multi-SHWFS AI',
+    meta: 'Ph.D. Research · SOKENDAI / NAOJ',
+    summary: 'Scaling attention-based reconstruction toward wide-field multi-LGS tomography on the 8.2 m Subaru Telescope.',
+    href: '/projects/ultimate-subaru-vit-wfs',
+    theme: 'ai',
+    x: 75,
+    y: 26,
+    above: true,
+  },
+  {
+    id: 'tardys',
+    label: 'TARdYS AO\nFront-End',
+    title: 'TARdYS Adaptive Optics Front-End',
+    meta: "M.Sc. Thesis & SPIE '26 · Instrumentation",
+    summary: '64-actuator AO fiber-coupling front-end & closed-loop optical bench for TAO 6.5 m (46.26% EE in 0.4″ core).',
+    href: '/projects/tardys-ao-frontend',
+    theme: 'inst',
+    x: 50,
+    y: 72,
+  },
+];
+
+const edges: [string, string][] = [
+  ['vit-shwfs', 'ultimate'],
+  ['vit-shwfs', 'tardys'],
+  ['ultimate', 'tardys'],
+];
+
+const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
+
+const quickPages = [
+  { label: 'All Publications', href: '/publications' },
+  { label: 'Conferences & Talks', href: '/conferences' },
+  { label: 'Research & Projects', href: '/projects' },
+  { label: 'News Archive', href: '/news' },
+  { label: 'Biography', href: '/bio' },
+];
+---
+
+<aside id="right-rail" class="right-rail" aria-label="Explore research map and pages">
+  <section class="constellation-panel" aria-labelledby="constellation-title">
+    <div class="constellation-heading">
+      <h2 id="constellation-title">Research Map</h2>
+      <button
+        id="constellation-toggle"
+        class="constellation-toggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="constellation-content"
+        aria-label="Toggle Research Map"
+      >
+        <span class="constellation-chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div id="constellation-content" class="constellation-content">
+      <div class="constellation-tabs" role="group" aria-label="Filter research themes">
+        <button type="button" data-map-theme="all" aria-pressed="true" id="map-theme-all">All</button>
+        <button type="button" data-map-theme="ai" aria-pressed="false" id="map-theme-ai">Wavefront AI</button>
+        <button type="button" data-map-theme="inst" aria-pressed="false" id="map-theme-inst">Instrumentation</button>
+      </div>
+
+      <div class="constellation-map" aria-label="Interactive research constellation map">
+        <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {edges.map(([a, b]) => {
+            const na = nodeById[a];
+            const nb = nodeById[b];
+            return (
+              <line
+                x1={na.x}
+                y1={na.y}
+                x2={nb.x}
+                y2={nb.y}
+                data-edge-a={na.theme}
+                data-edge-b={nb.theme}
+              />
+            );
+          })}
+        </svg>
+
+        {nodes.map((node, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'constellation-star',
+              'is-active',
+              { 'constellation-star--above': node.above, 'is-selected': idx === 0 },
+            ]}
+            style={`left:${node.x}%; top:${node.y}%; --float-delay:${(idx * 0.65).toFixed(2)}s;`}
+            data-node-id={node.id}
+            data-node-theme={node.theme}
+            data-node-title={node.title}
+            data-node-meta={node.meta}
+            data-node-summary={node.summary}
+            data-node-href={node.href}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span class="constellation-star-dot" aria-hidden="true"></span>
+            <span class="constellation-star-label">{node.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="constellation-detail" id="constellation-detail" aria-live="polite">
+        <span class="constellation-detail__meta" id="constellation-detail-meta">{nodes[0].meta}</span>
+        <strong id="constellation-detail-title">{nodes[0].title}</strong>
+        <p id="constellation-detail-summary">{nodes[0].summary}</p>
+        <a href={nodes[0].href} id="constellation-detail-link">Explore &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rail-pages" aria-label="Site directory">
+    <h3 class="rail-pages__title">Pages</h3>
+    <ul class="rail-pages__list">
+      {quickPages.map((p) => (
+        <li>
+          <a href={p.href} class="rail-pages__link">
+            <span>{p.label}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</aside>
+
+<style>
+  .right-rail {
+    position: fixed;
+    top: 6.1rem;
+    right: max(1.5rem, calc((100vw - var(--max-shell)) / 2 + 2rem));
+    width: var(--right-rail);
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 0 0.25rem 1rem;
+  }
+
+  .constellation-panel {
+    border-top: 1px solid var(--rule);
+    padding: 0.7rem 0.1rem 0;
+  }
+
+  .constellation-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .constellation-heading h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .constellation-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .constellation-toggle:hover {
+    background: var(--cream);
+  }
+
+  .constellation-chevron {
+    display: block;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -0.15rem;
+    transition: transform 180ms ease, margin 180ms ease;
+  }
+
+  .constellation-toggle[aria-expanded='true'] .constellation-chevron {
+    transform: rotate(225deg);
+    margin-top: 0.18rem;
+  }
+
+  .constellation-content[hidden] {
+    display: none;
+  }
+
+  .constellation-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.65rem 0 0.6rem;
+  }
+
+  .constellation-tabs button {
+    flex: 1 1 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 0.28rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .constellation-tabs button[aria-pressed='true'],
+  .constellation-tabs button:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+
+  .constellation-map {
+    position: relative;
+    width: 100%;
+    height: 205px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .constellation-lines line {
+    stroke: var(--ink);
+    stroke-opacity: 0.26;
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-opacity 180ms ease;
+  }
+
+  .constellation-lines line.is-dimmed {
+    stroke-opacity: 0.08;
+  }
+
+  .constellation-star {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 34%;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--text-muted);
+    z-index: 1;
+  }
+
+  .constellation-star--above {
+    flex-direction: column-reverse;
+  }
+
+  .constellation-star-label {
+    white-space: pre-line;
+  }
+
+  .constellation-star-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0.16rem 0;
+    border-radius: 50%;
+    background: var(--border-strong);
+    border: 2px solid var(--surface);
+    animation: star-float 4.4s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .constellation-star.is-active {
+    color: var(--text);
+  }
+
+  .constellation-star.is-active .constellation-star-dot {
+    background: var(--accent);
+    width: 14px;
+    height: 14px;
+  }
+
+  .constellation-star.is-selected .constellation-star-dot,
+  .constellation-star:hover .constellation-star-dot {
+    background: var(--ink);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  @keyframes star-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .constellation-star-dot {
+      animation: none;
+    }
+  }
+
+  .constellation-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    padding-top: 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+
+  .constellation-detail__meta {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .constellation-detail strong {
+    font-size: 0.84rem;
+    color: var(--text);
+  }
+
+  .constellation-detail p {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .constellation-detail a {
+    align-self: flex-start;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    margin-top: 0.15rem;
+  }
+
+  .rail-pages {
+    border-top: 1px solid var(--rule);
+    margin-top: 1.15rem;
+    padding-top: 0.85rem;
+  }
+
+  .rail-pages__title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 0.45rem;
+  }
+
+  .rail-pages__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .rail-pages__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.36rem 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rail-pages__link:hover {
+    color: var(--text);
+  }
+
+  @media screen and (max-width: 1420px) {
+    .right-rail {
+      right: 1.15rem;
+      width: 17.5rem;
+    }
+  }
+
+  @media screen and (max-width: 1200px) {
+    .right-rail {
+      position: static;
+      width: 100%;
+      max-width: 34rem;
+      max-height: none;
+      overflow: visible;
+      margin-top: 1.75rem;
+      padding: 0;
+    }
+
+    .constellation-map {
+      height: 230px;
+    }
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById('constellation-toggle');
+  const contentEl = document.getElementById('constellation-content');
+  toggleBtn?.addEventListener('click', () => {
+    const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-expanded', String(!expanded));
+    if (contentEl) contentEl.hidden = expanded;
+  });
+
+  const themeBtns = document.querySelectorAll<HTMLButtonElement>('[data-map-theme]');
+  const stars = document.querySelectorAll<HTMLButtonElement>('.constellation-star');
+  const edges = document.querySelectorAll<SVGLineElement>('.constellation-lines line');
+
+  const metaEl = document.getElementById('constellation-detail-meta');
+  const titleEl = document.getElementById('constellation-detail-title');
+  const summaryEl = document.getElementById('constellation-detail-summary');
+  const linkEl = document.getElementById('constellation-detail-link') as HTMLAnchorElement | null;
+
+  function selectStar(star: HTMLButtonElement) {
+    stars.forEach((s) => {
+      const match = s === star;
+      s.classList.toggle('is-selected', match);
+      s.setAttribute('aria-pressed', String(match));
+    });
+    if (metaEl) metaEl.textContent = star.dataset.nodeMeta || '';
+    if (titleEl) titleEl.textContent = star.dataset.nodeTitle || '';
+    if (summaryEl) summaryEl.textContent = star.dataset.nodeSummary || '';
+    if (linkEl && star.dataset.nodeHref) linkEl.href = star.dataset.nodeHref;
+  }
+
+  stars.forEach((star) => {
+    star.addEventListener('click', () => selectStar(star));
+  });
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.mapTheme || 'all';
+      themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let firstActive: HTMLButtonElement | null = null;
+      stars.forEach((star) => {
+        const active = theme === 'all' || star.dataset.nodeTheme === theme;
+        star.classList.toggle('is-active', active);
+        if (active && !firstActive) firstActive = star;
+      });
+
+      edges.forEach((line) => {
+        const a = line.dataset.edgeA;
+        const b = line.dataset.edgeB;
+        const dimmed = theme !== 'all' && a !== theme && b !== theme;
+        line.classList.toggle('is-dimmed', dimmed);
+      });
+
+      const currentSelected = document.querySelector<HTMLButtonElement>('.constellation-star.is-selected');
+      if (firstActive && currentSelected && !currentSelected.classList.contains('is-active')) {
+        selectStar(firstActive);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,284 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConferenceRow from '../components/ConferenceRow.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import NewsList from '../components/NewsList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Timeline from '../components/Timeline.astro';
+import { SITE } from '../data/site';
+
+const allNews = (await getCollection('news')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const publications = (await getCollection('publications'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const conferences = (await getCollection('conferences')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const timeline = await getCollection('timeline');
+---
+
+<BaseLayout isHome={true} showRightRail={true}>
+  <!-- About -->
+  <section class="home-section" id="about">
+    <div class="section-heading">
+      <h2>About</h2>
+      <a href="/bio" class="soft-pill" id="home-bio-pill">Full bio &rarr;</a>
+    </div>
+
+    <p class="about-lead">
+      Hello! I am a Ph.D. student and Special Researcher in{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
+        <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
+      </span>’s{' '}
+      <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
+      at the{' '}
+      <span class="inline-org">
+        <img src="/images/logos/naoj.png" alt="NAOJ logo" class="inline-logo inline-logo--chip" />
+        <a href={SITE.links.naoj} target="_blank" rel="noopener noreferrer" class="text-link">National Astronomical Observatory of Japan (NAOJ)</a>
+      </span>{' '}
+      /{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/subaru.png" alt="Subaru Telescope logo" class="inline-logo" />
+        <a href={SITE.links.subaru} target="_blank" rel="noopener noreferrer" class="text-link">Subaru Telescope</a>
+      </span>,
+      under the supervision of Prof. Yosuke Minowa and supported through the{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/jst.svg" alt="JST logo" class="inline-logo inline-logo--chip" />
+        <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>
+      </span>{' '}
+      fellowship. Prior to moving to Tokyo, I completed my B.Sc. in Astronomy and M.Sc. in
+      Engineering Sciences at{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/uc.svg" alt="UC Chile coat of arms" class="inline-logo" />
+        <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">UC Chile</a>
+      </span>{' '}
+      (<span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/aiuc.png" alt="AIUC logo" class="inline-logo" />
+        <a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>
+      </span>),
+      working with Prof. Leonardo Vanzi.
+    </p>
+
+    <p class="about-lead">
+      I am broadly interested in combining deep learning and precision optical engineering for
+      next-generation telescopes. Currently, my research focuses on Vision Transformer models for
+      multi-Shack-Hartmann wavefront reconstruction in{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo inline-logo--chip" />
+        <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
+      </span>,
+      alongside adaptive-optics spectrograph instrumentation (TARdYS on the 6.5&nbsp;m TAO
+      telescope).
+    </p>
+
+    <div class="about-highlights">
+      <div class="about-highlight-card">
+        <h3>Current role</h3>
+        <p>Ph.D. Researcher at SOKENDAI / NAOJ</p>
+      </div>
+      <div class="about-highlight-card">
+        <h3>Research focus</h3>
+        <p>AI wavefront sensing &amp; adaptive optics</p>
+      </div>
+      <div class="about-highlight-card">
+        <h3>Fellowship</h3>
+        <p>JST SPRING Doctoral Scholar</p>
+      </div>
+      <div class="about-highlight-card">
+        <h3>Bridge</h3>
+        <p>Chile–Japan astronomical instrumentation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conferences & Talks -->
+  <section class="home-section" id="talks">
+    <div class="section-heading">
+      <h2>Conferences &amp; Talks</h2>
+      <div class="section-heading__actions">
+        <div class="segmented-filter" role="group" aria-label="Filter talks and posters">
+          <button type="button" data-talk-filter="all" aria-pressed="true" id="home-talk-all">All</button>
+          <button type="button" data-talk-filter="oral" aria-pressed="false" id="home-talk-oral">Oral</button>
+          <button type="button" data-talk-filter="poster" aria-pressed="false" id="home-talk-poster">Poster</button>
+        </div>
+        <a href="/conferences" class="soft-pill" id="home-all-conferences">Full list &rarr;</a>
+      </div>
+    </div>
+
+    <table class="talks-table">
+      <tbody>
+        {conferences.map((conf) => (
+          <ConferenceRow entry={conf} filterable={true} />
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Selected Publications -->
+  <section class="home-section" id="publications">
+    <div class="section-heading">
+      <h2>Selected Publications</h2>
+      <div class="section-heading__actions">
+        <a
+          href={SITE.links.scix}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-pill"
+          id="home-scix-pill"
+        >
+          Full list in SciX &#8599;
+        </a>
+        <a href="/publications" class="soft-pill" id="home-all-publications">All papers &rarr;</a>
+      </div>
+    </div>
+
+    <div class="pub-list">
+      {publications.map((pub) => (
+        <PublicationCard entry={pub} />
+      ))}
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="home-section" id="news">
+    <div class="section-heading">
+      <h2>News</h2>
+      <a href="/news" class="soft-pill" id="home-all-news">All news ({allNews.length}) &rarr;</a>
+    </div>
+    <NewsList items={allNews} compact={true} />
+  </section>
+
+  <!-- Research & Projects -->
+  <section class="home-section" id="projects">
+    <div class="section-heading">
+      <h2>Research &amp; Projects</h2>
+      <a href="/projects" class="soft-pill" id="home-all-projects">All projects &rarr;</a>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard entry={project} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="home-section" id="background">
+    <div class="section-heading">
+      <h2>Background</h2>
+      <a href="/bio" class="soft-pill">Read full bio &rarr;</a>
+    </div>
+
+    <Timeline items={timeline} />
+  </section>
+</BaseLayout>
+
+<style>
+  .about-lead {
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 74ch;
+    color: var(--text);
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .about-highlight-card {
+    border-top: 1px solid var(--rule);
+    padding: 0.78rem 0.5rem 0.78rem 0;
+  }
+
+  .about-highlight-card h3 {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    margin: 0 0 0.22rem;
+  }
+
+  .about-highlight-card p {
+    font-size: 0.94rem;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .talks-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media screen and (max-width: 680px) {
+    .about-highlights,
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Talks segmented filter
+  const talkBtns = document.querySelectorAll<HTMLButtonElement>('[data-talk-filter]');
+  const talkRows = document.querySelectorAll<HTMLElement>('[data-filter-item="conferences"]');
+
+  talkBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.talkFilter || 'all';
+      talkBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      talkRows.forEach((row) => {
+        const match = val === 'all' || row.dataset.format === val;
+        row.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // Talk Abstract native dialog handlers
+  document.addEventListener('click', (event) => {
+    const openBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-open]');
+    if (openBtn) {
+      const dlg = document.getElementById(openBtn.dataset.dialogOpen || '') as HTMLDialogElement | null;
+      dlg?.showModal();
+      return;
+    }
+
+    const closeBtn = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-dialog-close]');
+    if (closeBtn) {
+      const dlg = document.getElementById(closeBtn.dataset.dialogClose || '') as HTMLDialogElement | null;
+      dlg?.close();
+      return;
+    }
+
+    const dlg = event.target instanceof HTMLDialogElement ? event.target : null;
+    if (dlg) {
+      dlg.close();
+    }
+  });
+</script>

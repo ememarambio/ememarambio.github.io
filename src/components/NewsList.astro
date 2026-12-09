@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  items: CollectionEntry<'news'>[];
+  compact?: boolean;
+  filterable?: boolean;
+}
+
+const { items, compact = false, filterable = false } = Astro.props;
+
+function isExternal(url?: string): boolean {
+  return Boolean(url && /^https?:\/\//.test(url));
+}
+---
+
+<div class:list={[{ 'news-feed': compact }]}>
+  <table class="news-table">
+    <tbody>
+      {items.map((entry) => {
+        const item = entry.data;
+        const external = isExternal(item.link);
+        return (
+          <tr
+            class="news-table__row"
+            data-filter-item={filterable ? 'news' : undefined}
+            data-category={item.category.toLowerCase()}
+          >
+            <td class="news-table__date">
+              <time datetime={item.date}>{item.displayDate}</time>
+            </td>
+            <td class="news-table__body">
+              <span class="news-table__title">{item.title}</span>
+              {!compact && item.summary && (
+                <p class="news-table__summary">{item.summary}</p>
+              )}
+              {item.link && (
+                <>
+                  {' '}
+                  <a
+                    href={item.link}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    class="text-link news-table__link"
+                  >
+                    {item.linkLabel || 'More'} {external ? '↗' : '→'}
+                  </a>
+                </>
+              )}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .news-feed {
+    max-height: 13.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.65rem;
+    scrollbar-color: var(--ink) var(--cream);
+    scrollbar-width: thin;
+  }
+
+  .news-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .news-table__row td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.68rem 0.5rem;
+    vertical-align: top;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .news-table__date {
+    width: 7.2rem;
+    padding-left: 0 !important;
+    font-size: 0.78rem !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .news-table__body {
+    padding-right: 0 !important;
+  }
+
+  .news-table__summary {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0;
+  }
+
+  .news-table__link {
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 600px) {
+    .news-table__date {
+      width: 5.5rem;
+    }
+  }
+</style>

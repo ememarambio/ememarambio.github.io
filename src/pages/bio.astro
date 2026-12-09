@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import { SITE } from '../data/site';
+
+const timeline = await getCollection('timeline');
+---
+
+<BaseLayout
+  title={`Biography — ${SITE.name}`}
+  description="Biography, research focus, affiliations, and academic trajectory of Matías Ignacio Marambio Jiménez."
+>
+  <header class="page-header">
+    <h1>Biography</h1>
+    <p class="page-header__lead">
+      My path across astronomy, adaptive optics, and AI between Chile and Japan.
+    </p>
+  </header>
+
+  <section class="home-section">
+    <div class="bio-prose">
+      <p>
+        Hello! My full name is <strong>Matías Ignacio Marambio Jiménez</strong>, and I am currently
+        a Ph.D. student and Special Researcher at{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
+          <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
+        </span>{' '}
+        (The Graduate University for Advanced Studies) in Japan, studying in the{' '}
+        <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
+        at the{' '}
+        <span class="inline-org">
+          <img src="/images/logos/naoj.png" alt="NAOJ logo" class="inline-logo inline-logo--chip" />
+          <a href={SITE.links.naoj} target="_blank" rel="noopener noreferrer" class="text-link">National Astronomical Observatory of Japan (NAOJ)</a>
+        </span>{' '}
+        /{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/subaru.png" alt="Subaru Telescope logo" class="inline-logo" />
+          <a href={SITE.links.subaru} target="_blank" rel="noopener noreferrer" class="text-link">Subaru Telescope</a>
+        </span>{' '}
+        under the supervision of Prof. Yosuke Minowa, with support from the{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/jst.svg" alt="JST logo" class="inline-logo inline-logo--chip" />
+          <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>
+        </span>{' '}
+        fellowship.
+      </p>
+
+      <p>
+        Before moving to Tokyo, I earned both my Bachelor’s degree in Astronomy and my Master’s
+        degree in Engineering Sciences at{' '}
+        <span class="inline-org">
+          <img src="/images/logos/uc.svg" alt="UC Chile coat of arms" class="inline-logo" />
+          <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>
+        </span>{' '}
+        (<span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/aiuc.png" alt="AIUC logo" class="inline-logo" />
+          <a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>
+        </span>),
+        specializing in astronomical instrumentation with an emphasis on high-resolution
+        spectrographs and adaptive optics. During my Master’s studies, I designed and tested the
+        adaptive-optics telescope interface for the TARdYS spectrograph on the 6.5&nbsp;m TAO
+        telescope and also completed a hands-on AO internship at{' '}
+        <span class="inline-org">
+          <img src="/images/logos/utokyo.svg" alt="The University of Tokyo symbol" class="inline-logo" />
+          <a href={SITE.links.utokyoIoa} target="_blank" rel="noopener noreferrer" class="text-link">the University of Tokyo’s Institute of Astronomy</a>
+        </span>.
+      </p>
+
+      <p>
+        Building on my optical engineering background and deep learning research, my Ph.D. work
+        focuses on applying Vision Transformers and artificial intelligence to enhance
+        wavefront reconstruction and telemetry-assisted data reduction for{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo inline-logo--chip" />
+          <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
+        </span>.
+        My long-term goal is to serve as a bridge between Japan and Chile, fostering collaboration
+        and advancing the global astronomical instrumentation community.
+      </p>
+    </div>
+
+    <div class="bio-facts">
+      <div class="bio-fact-item">
+        <h3>Affiliation</h3>
+        <p>SOKENDAI · NAOJ / Subaru Telescope</p>
+      </div>
+      <div class="bio-fact-item">
+        <h3>Location</h3>
+        <p>{SITE.location}</p>
+      </div>
+      <div class="bio-fact-item">
+        <h3>ORCID &amp; SciX</h3>
+        <p>
+          <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">
+            {SITE.links.orcidId}
+          </a>
+          {' · '}
+          <a href={SITE.links.scix} target="_blank" rel="noopener noreferrer" class="text-link">
+            SciX &#8599;
+          </a>
+        </p>
+      </div>
+      <div class="bio-fact-item">
+        <h3>Languages</h3>
+        <p>Spanish · English · Japanese</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-heading">
+      <h2>Education, Research &amp; Fellowships</h2>
+    </div>
+    <Timeline items={timeline} />
+  </section>
+</BaseLayout>
+
+<style>
+  .bio-prose {
+    max-width: 72ch;
+  }
+
+  .bio-prose p {
+    font-size: 1rem;
+    line-height: 1.76;
+    color: var(--text);
+    margin-bottom: 1.15rem;
+  }
+
+  .bio-prose strong {
+    font-weight: 700;
+  }
+
+  .bio-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    margin-top: 1.75rem;
+    max-width: 72ch;
+  }
+
+  .bio-fact-item {
+    border-top: 1px solid var(--rule);
+    padding: 0.78rem 0;
+  }
+
+  .bio-fact-item h3 {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 0.22rem;
+  }
+
+  .bio-fact-item p {
+    font-size: 0.92rem;
+    color: var(--text);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 640px) {
+    .bio-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Minimalist Academic Design System — Tokens
+   Inspired by crisp flat editorial portfolios: pure canvas, warm cream
+   dividers, deep espresso ink, and a warm observatory dark mode.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --cream: #f5f0e7;
+  --rule: #ebe4d8;
+
+  --ink: #271a16;
+  --text: #271a16;
+  --text-secondary: #4a3b35;
+  --text-muted: #7a6860;
+
+  --soft-accent: #e4cfb9;
+  --accent: #8f4333;
+  --accent-hover: #6d2e20;
+  --accent-soft: rgba(143, 67, 51, 0.09);
+
+  --border: #ebe4d8;
+  --border-strong: #c6b7a8;
+
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 0.98rem;
+  --text-md: 1.04rem;
+  --text-lg: 1.24rem;
+  --text-xl: 1.52rem;
+  --text-2xl: clamp(1.65rem, 2.5vw, 2.05rem);
+
+  --max-shell: 1580px;
+  --nav-height: 4.3rem;
+  --left-rail: 19.5rem;
+  --right-rail: 19.5rem;
+
+  --radius-sm: 0.35rem;
+  --radius-md: 0.6rem;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #111318;
+  --surface: #111318;
+  --cream: #1a1f28;
+  --rule: #252b37;
+
+  --ink: #f3eee7;
+  --text: #f3eee7;
+  --text-secondary: #cbc5bc;
+  --text-muted: #8f98a8;
+
+  --soft-accent: #2d241e;
+  --accent: #e09f5a;
+  --accent-hover: #f0b574;
+  --accent-soft: rgba(224, 159, 90, 0.14);
+
+  --border: #252b37;
+  --border-strong: #3d4657;
+}

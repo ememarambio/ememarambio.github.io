@@ -1,0 +1,43 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <ul class="site-footer__list">
+    <li>&copy; {year} {SITE.name}</li>
+    <li><a href={SITE.url} class="text-link">{SITE.domain}</a></li>
+    <li><a href={SITE.links.scix} target="_blank" rel="noopener noreferrer" class="text-link">SciX</a></li>
+    <li><a href={SITE.links.scholar} target="_blank" rel="noopener noreferrer" class="text-link">Google Scholar</a></li>
+    <li><a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">ORCID</a></li>
+    <li><a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></li>
+    <li><a href="/bio" class="text-link">Bio</a></li>
+  </ul>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 1.5rem 0 2.25rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .site-footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-footer__list a {
+    color: var(--text-muted);
+  }
+
+  .site-footer__list a:hover {
+    color: var(--text);
+  }
+</style>

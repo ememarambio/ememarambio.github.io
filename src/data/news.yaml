@@ -1,0 +1,71 @@
+- id: wfs-2026-chiang-mai
+  date: "2026-11-19"
+  displayDate: "Nov. 2026"
+  category: "Conference"
+  title: "I presented our attention-based Shack-Hartmann wavefront sensing study at Wavefront Sensing Workshop 2026 in Chiang Mai, Thailand."
+  summary: "Presented our SPIE 2026 Vision Transformer SHWFS results on 3.5 million Subaru-pupil frames at the international workshop hosted by NARIT."
+  link: "/conferences"
+  linkLabel: "View talk"
+
+- id: google-antigravity-science-2026
+  date: "2026-11-17"
+  displayDate: "Nov. 2026"
+  category: "Award"
+  title: "I was accepted into the Google Antigravity for Science program!"
+  summary: "Selected among 10,000 scientists worldwide for 6 months of upgraded top-tier access to Google Antigravity (including Gemini 4 Argon, Gemini 4 Carbon, and the Science plugin) through May 2027 to accelerate my adaptive optics and deep learning research."
+  link: "https://antigravity.google/use-cases/science"
+  linkLabel: "Antigravity for Science"
+
+- id: spie-2026-proceedings
+  date: "2026-08-19"
+  displayDate: "Aug. 2026"
+  category: "Paper"
+  title: "2 first-author proceedings papers published in SPIE Adaptive Optics Systems X!"
+  summary: "I published two studies in SPIE Vol. 14150 on Vision Transformer Shack-Hartmann wavefront reconstruction for ULTIMATE-Subaru and the optical/opto-mechanical front-end of TARdYS."
+  link: "/publications"
+  linkLabel: "See papers"
+
+- id: spie-2026-copenhagen
+  date: "2026-06-15"
+  displayDate: "Jun. 2026"
+  category: "Conference"
+  title: "I presented two posters on Vision Transformer wavefront sensing and TARdYS at SPIE Astronomical Telescopes + Instrumentation 2026 in Copenhagen."
+  summary: "Shared our 3.5M-sample SHWFS attention benchmarks and the TARdYS adaptive optics laboratory prototype in Adaptive Optics Systems X."
+  link: "/conferences"
+  linkLabel: "View presentations"
+
+- id: astroinst-2025-kyoto
+  date: "2025-11-10"
+  displayDate: "Nov. 2025"
+  category: "Conference"
+  title: "I gave an oral talk on the TARdYS telescope interface at the Optical & Infrared Astronomical Instrumentation Workshop 2025 in Kyoto."
+  summary: "Presented our compact folded AO front-end and fiber-coupling testbed at Kyoto Sangyo University’s Koyama Astronomical Observatory."
+  link: "https://subarutelescope.org/staff/ono/astroinst2025/"
+  linkLabel: "Workshop program"
+
+- id: sokendai-naoj-start
+  date: "2025-10-01"
+  displayDate: "Oct. 2025"
+  category: "Milestone"
+  title: "I started my Ph.D. as a Special Researcher in SOKENDAI’s Astronomical Science Program at NAOJ (Subaru Telescope), supported by a JST SPRING fellowship."
+  summary: "Joined NAOJ in Mitaka, Tokyo to develop Vision Transformer wavefront reconstructors for multiple Shack-Hartmann sensors in ULTIMATE-Subaru."
+  link: "/projects/ultimate-subaru-vit-wfs"
+  linkLabel: "Explore project"
+
+- id: chile-japan-forum-2025
+  date: "2025-09-30"
+  displayDate: "Sep. 2025"
+  category: "Conference"
+  title: "I presented the current status of the TARdYS exoplanet hunter at the Chile–Japan Academic Forum 2025 at Kyoto University."
+  summary: "Gave an oral presentation in Workshop 1 (Astronomy & Astronomical Instrumentation) highlighting ongoing AIUC–UTokyo instrumentation work."
+  link: "https://eventos.cmm.uchile.cl/chilejapanforum2025/program/w1/index.html"
+  linkLabel: "Forum program"
+
+- id: msc-graduation-uc
+  date: "2025-09-15"
+  displayDate: "Sep. 2025"
+  category: "Milestone"
+  title: "I defended my M.Sc. in Engineering Sciences at UC Chile (Center of Astro-Engineering, AIUC) under Prof. Leonardo Vanzi."
+  summary: "Completed my Master’s thesis on designing, building, and testing an adaptive-optics fiber-feeding interface for the 6.5 m TAO telescope."
+  link: "/publications/2025-msc-thesis-tardys"
+  linkLabel: "View thesis"

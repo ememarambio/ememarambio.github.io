@@ -1,0 +1,162 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const project = entry.data;
+const { Content } = await render(entry);
+
+function isExternal(url: string): boolean {
+  return /^https?:\/\//.test(url);
+}
+---
+
+<BaseLayout
+  title={`${project.title} — ${SITE.name}`}
+  description={project.summary}
+  ogImage={project.image}
+>
+  <article>
+    <header class="page-header">
+      <a href="/projects" class="back-link">&larr; Back to Research &amp; Projects</a>
+
+      <div class="project-badges">
+        <span class="conf-badge">{project.status}</span>
+        <span class="conf-badge">{project.period}</span>
+        <span class="conf-badge">{project.affiliation}</span>
+      </div>
+
+      <h1>{project.title}</h1>
+      <p class="page-header__lead">{project.subtitle}</p>
+
+      {project.links.length > 0 && (
+        <div class="page-header__links">
+          {project.links.map((link, idx) => {
+            const ext = isExternal(link.url);
+            return (
+              <a
+                href={link.url}
+                target={ext ? '_blank' : undefined}
+                rel={ext ? 'noopener noreferrer' : undefined}
+                class={idx === 0 ? 'soft-pill' : 'lowkey-btn lowkey-btn--normal'}
+              >
+                {link.label} {ext ? '↗' : '→'}
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </header>
+
+    <section class="home-section">
+      <figure class="project-hero-fig">
+        <img src={project.image} alt={project.imageAlt} class="project-hero-fig__img" />
+      </figure>
+
+      {project.metrics.length > 0 && (
+        <dl class="metrics-strip">
+          {project.metrics.map((metric) => (
+            <div class="metric-item">
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {project.tags.length > 0 && (
+        <div class="project-tags">
+          {project.tags.map((tag) => (
+            <span class="conf-badge">{tag}</span>
+          ))}
+        </div>
+      )}
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .project-hero-fig {
+    margin: 0 0 1.65rem;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    aspect-ratio: 16 / 9;
+    background: var(--cream);
+  }
+
+  .project-hero-fig__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0 1.25rem;
+    margin: 0 0 2rem;
+  }
+
+  .metric-item {
+    border-top: 1px solid var(--rule);
+    padding: 0.72rem 0;
+  }
+
+  .metric-item dt {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .metric-item dd {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+</style>
