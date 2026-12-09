@@ -11,6 +11,14 @@ const { items } = Astro.props;
 <ol class="timeline-list">
   {items.map((entry) => {
     const item = entry.data;
+    const logos = item.logos && item.logos.length > 0 ? item.logos : item.logo ? [item.logo] : [];
+    const logoClass = (src: string) => [
+      'inline-logo',
+      {
+        'inline-logo--mono': src.includes('sokendai'),
+        'inline-logo--chip': src.includes('naoj') || src.includes('jst') || src.includes('ultimate'),
+      },
+    ];
     return (
       <li class="timeline-row">
         <div class="timeline-row__period">
@@ -21,22 +29,18 @@ const { items } = Astro.props;
         <div class="timeline-row__body">
           <h3 class="timeline-row__role">{item.role}</h3>
           <p class="timeline-row__org">
-            {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-link">
-                <span class="inline-org">
-                  {item.logo && (
-                    <img
-                      src={item.logo}
-                      alt=""
-                      class:list={['inline-logo', { 'inline-logo--mono': item.logo.includes('sokendai') }]}
-                    />
-                  )}
-                  <span>{item.organization}</span>
-                </span>
-              </a>
-            ) : (
-              <span>{item.organization}</span>
-            )}
+            <span class="inline-org">
+              {logos.map((src) => (
+                <img src={src} alt="" class:list={logoClass(src)} />
+              ))}
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                  {item.organization}
+                </a>
+              ) : (
+                <span>{item.organization}</span>
+              )}
+            </span>
             {' · '}
             <span class="timeline-row__loc">{item.location}</span>
           </p>

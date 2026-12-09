@@ -31,9 +31,19 @@ function isSelf(author: string): boolean {
       <span class="conf-badge">{pub.venueShort}</span>
 
       <div class="pub-links">
+        {pub.links.scix && (
+          <a href={pub.links.scix} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            scix
+          </a>
+        )}
         {pub.links.paper && (
           <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
-            {pub.category === 'thesis' ? 'thesis' : 'paper'}
+            {pub.category === 'thesis' ? 'bibliotecas uc' : 'paper'}
+          </a>
+        )}
+        {pub.links.pdf && (
+          <a href={pub.links.pdf} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            pdf
           </a>
         )}
         {pub.links.poster && (

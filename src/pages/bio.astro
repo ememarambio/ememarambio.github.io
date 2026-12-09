@@ -5,9 +5,6 @@ import Timeline from '../components/Timeline.astro';
 import { SITE } from '../data/site';
 
 const timeline = await getCollection('timeline');
-
-const shortFirstPersonBio =
-  'I am Matías Ignacio Marambio Jiménez, a Ph.D. student and Special Researcher in the Astronomical Science Program at SOKENDAI and the National Astronomical Observatory of Japan (NAOJ), supported by the JST SPRING fellowship. I hold a B.Sc. in Astronomy and an M.Sc. in Engineering Sciences from Pontificia Universidad Católica de Chile (UC Chile / AIUC), where I worked on adaptive optics and fiber-feeding optics for high-resolution spectrographs. My doctoral research applies Vision Transformers to multi-Shack-Hartmann wavefront reconstruction for ULTIMATE-Subaru, alongside an entrepreneurial venture in free-space laser communications bridging Chile and Japan.';
 ---
 
 <BaseLayout
@@ -15,18 +12,7 @@ const shortFirstPersonBio =
   description="First-person biography, research focus, affiliations, and academic trajectory of Matías Ignacio Marambio Jiménez."
 >
   <header class="page-header">
-    <div class="section-heading">
-      <h1>Biography</h1>
-      <button
-        type="button"
-        class="lowkey-btn lowkey-btn--normal"
-        id="copy-formal-bio"
-        data-copy-text={shortFirstPersonBio}
-        data-copied-label="Copied short bio!"
-      >
-        <span data-copy-label>Copy short bio</span>
-      </button>
-    </div>
+    <h1>Biography</h1>
     <p class="page-header__lead">
       My path across astronomy, adaptive optics, and AI between Chile and Japan.
     </p>
@@ -45,24 +31,41 @@ const shortFirstPersonBio =
         <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
         at the{' '}
         <span class="inline-org">
-          <img src="/images/logos/naoj.jpg" alt="NAOJ logo" class="inline-logo" />
-          <span>National Astronomical Observatory of Japan (NAOJ)</span>
+          <img src="/images/logos/naoj.png" alt="NAOJ logo" class="inline-logo inline-logo--chip" />
+          <a href={SITE.links.naoj} target="_blank" rel="noopener noreferrer" class="text-link">National Astronomical Observatory of Japan (NAOJ)</a>
+        </span>{' '}
+        /{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/subaru.png" alt="Subaru Telescope logo" class="inline-logo" />
+          <a href={SITE.links.subaru} target="_blank" rel="noopener noreferrer" class="text-link">Subaru Telescope</a>
         </span>{' '}
         with support from the{' '}
-        <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/jst.svg" alt="JST logo" class="inline-logo inline-logo--chip" />
+          <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>
+        </span>{' '}
         fellowship.
       </p>
 
       <p>
         Before moving to Tokyo, I earned both my Bachelor’s degree in Astronomy and my Master’s
         degree in Engineering Sciences at{' '}
-        <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>{' '}
-        (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
+        <span class="inline-org">
+          <img src="/images/logos/uc.svg" alt="UC Chile coat of arms" class="inline-logo" />
+          <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">Pontificia Universidad Católica de Chile</a>
+        </span>{' '}
+        (<span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/aiuc.png" alt="AIUC logo" class="inline-logo" />
+          <a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>
+        </span>),
         specializing in astronomical instrumentation with an emphasis on high-resolution
         spectrographs and adaptive optics. During my Master’s studies, I designed and tested the
         adaptive-optics telescope interface for the TARdYS spectrograph on the 6.5&nbsp;m TAO
-        telescope and also completed a hands-on AO internship at the University of Tokyo’s
-        Institute of Astronomy.
+        telescope and also completed a hands-on AO internship at{' '}
+        <span class="inline-org">
+          <img src="/images/logos/utokyo.svg" alt="The University of Tokyo symbol" class="inline-logo" />
+          <a href={SITE.links.utokyoIoa} target="_blank" rel="noopener noreferrer" class="text-link">the University of Tokyo’s Institute of Astronomy</a>
+        </span>.
       </p>
 
       <p>
@@ -70,12 +73,11 @@ const shortFirstPersonBio =
         focuses on applying Vision Transformers and artificial intelligence to enhance
         wavefront reconstruction and telemetry-assisted data reduction for{' '}
         <span class="inline-org inline-org--nowrap">
-          <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo" />
+          <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo inline-logo--chip" />
           <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
         </span>.
-        Driven by an entrepreneurial spirit, I am also leading a project in free-space laser
-        communications. My long-term goal is to serve as a bridge between Japan and Chile,
-        fostering collaboration and advancing the global astronomical instrumentation community.
+        My long-term goal is to serve as a bridge between Japan and Chile, fostering collaboration
+        and advancing the global astronomical instrumentation community.
       </p>
     </div>
 
@@ -89,10 +91,14 @@ const shortFirstPersonBio =
         <p>{SITE.location}</p>
       </div>
       <div class="bio-fact-item">
-        <h3>ORCID</h3>
+        <h3>ORCID &amp; SciX</h3>
         <p>
           <a href={SITE.links.orcid} target="_blank" rel="noopener noreferrer" class="text-link">
             {SITE.links.orcidId}
+          </a>
+          {' · '}
+          <a href={SITE.links.scix} target="_blank" rel="noopener noreferrer" class="text-link">
+            SciX &#8599;
           </a>
         </p>
       </div>

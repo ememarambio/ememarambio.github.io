@@ -30,6 +30,7 @@ export const SITE = {
     'Astronomical Instrumentation',
   ],
   links: {
+    scix: 'https://scixplorer.org/search?q=orcid%3A%220009-0002-2372-8929%22&sort=date+desc',
     scholar: 'https://scholar.google.co.jp/citations?user=la1HCH4AAAAJ',
     orcid: 'https://orcid.org/0009-0002-2372-8929',
     orcidId: '0009-0002-2372-8929',
@@ -37,10 +38,13 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/in/mimarambio/',
     sokendai: 'https://www.soken.ac.jp/en/',
     guas: 'https://guas-astronomy.jp/eng/index.html',
+    naoj: 'https://www.nao.ac.jp/en/',
+    subaru: 'https://subarutelescope.org/en/',
     ultimate: 'https://sites.google.com/naoj.org/ultimate-subaru/home',
     spring: 'https://www.jst.go.jp/jisedai/spring/en/index.html',
     aiuc: 'https://www.aiuc.puc.cl',
     ucChile: 'https://www.uc.cl/en',
+    utokyoIoa: 'https://www.ioa.s.u-tokyo.ac.jp/index.html',
   },
   nav: [
     { label: 'About', href: '/#about', homeAnchor: '#about', section: 'about' },

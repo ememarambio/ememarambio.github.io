@@ -38,16 +38,35 @@ const timeline = await getCollection('timeline');
     <p class="about-lead">
       Hello! I am a Ph.D. student and Special Researcher in{' '}
       <span class="inline-org inline-org--nowrap">
-        <img src="/images/logos/sokendai.png" alt="" class="inline-logo inline-logo--mono" />
+        <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
         <a href={SITE.links.sokendai} target="_blank" rel="noopener noreferrer" class="text-link">SOKENDAI</a>
       </span>’s{' '}
       <a href={SITE.links.guas} target="_blank" rel="noopener noreferrer" class="text-link">Astronomical Science Program</a>{' '}
-      at the National Astronomical Observatory of Japan (NAOJ) / Subaru Telescope, supported through
-      the <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>{' '}
+      at the{' '}
+      <span class="inline-org">
+        <img src="/images/logos/naoj.png" alt="NAOJ logo" class="inline-logo inline-logo--chip" />
+        <a href={SITE.links.naoj} target="_blank" rel="noopener noreferrer" class="text-link">National Astronomical Observatory of Japan (NAOJ)</a>
+      </span>{' '}
+      /{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/subaru.png" alt="Subaru Telescope logo" class="inline-logo" />
+        <a href={SITE.links.subaru} target="_blank" rel="noopener noreferrer" class="text-link">Subaru Telescope</a>
+      </span>,
+      supported through the{' '}
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/jst.svg" alt="JST logo" class="inline-logo inline-logo--chip" />
+        <a href={SITE.links.spring} target="_blank" rel="noopener noreferrer" class="text-link">JST SPRING</a>
+      </span>{' '}
       fellowship. Prior to moving to Tokyo, I completed my B.Sc. in Astronomy and M.Sc. in
       Engineering Sciences at{' '}
-      <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">UC Chile</a>{' '}
-      (<a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>),
+      <span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/uc.svg" alt="UC Chile coat of arms" class="inline-logo" />
+        <a href={SITE.links.ucChile} target="_blank" rel="noopener noreferrer" class="text-link">UC Chile</a>
+      </span>{' '}
+      (<span class="inline-org inline-org--nowrap">
+        <img src="/images/logos/aiuc.png" alt="AIUC logo" class="inline-logo" />
+        <a href={SITE.links.aiuc} target="_blank" rel="noopener noreferrer" class="text-link">AIUC</a>
+      </span>),
       working with Prof. Leonardo Vanzi.
     </p>
 
@@ -56,11 +75,11 @@ const timeline = await getCollection('timeline');
       next-generation telescopes. Currently, my research focuses on Vision Transformer models for
       multi-Shack-Hartmann wavefront reconstruction in{' '}
       <span class="inline-org inline-org--nowrap">
-        <img src="/images/logos/ultimate.png" alt="" class="inline-logo" />
+        <img src="/images/logos/ultimate.png" alt="ULTIMATE-Subaru logo" class="inline-logo inline-logo--chip" />
         <a href={SITE.links.ultimate} target="_blank" rel="noopener noreferrer" class="text-link">ULTIMATE-Subaru</a>
       </span>,
-      alongside adaptive-optics spectrograph instrumentation (TARdYS) and free-space laser
-      communications.
+      alongside adaptive-optics spectrograph instrumentation (TARdYS on the 6.5&nbsp;m TAO
+      telescope).
     </p>
 
     <div class="about-highlights">
@@ -78,7 +97,7 @@ const timeline = await getCollection('timeline');
       </div>
       <div class="about-highlight-card">
         <h3>Bridge</h3>
-        <p>Chile–Japan astronomy &amp; optical comms</p>
+        <p>Chile–Japan astronomical instrumentation</p>
       </div>
     </div>
   </section>
@@ -112,13 +131,13 @@ const timeline = await getCollection('timeline');
       <h2>Selected Publications</h2>
       <div class="section-heading__actions">
         <a
-          href={SITE.links.scholar}
+          href={SITE.links.scix}
           target="_blank"
           rel="noopener noreferrer"
           class="soft-pill"
-          id="home-scholar-pill"
+          id="home-scix-pill"
         >
-          Full list in Google Scholar &#8599;
+          Full list in SciX &#8599;
         </a>
         <a href="/publications" class="soft-pill" id="home-all-publications">All papers &rarr;</a>
       </div>
@@ -167,9 +186,9 @@ const timeline = await getCollection('timeline');
       <h3>Miscellaneous</h3>
       <p>
         I enjoy hands-on optical bench alignment as much as training attention models on millions
-        of wavefront frames. Outside the lab, I am driven by an entrepreneurial curiosity around
-        free-space laser communications and building long-term research bridges between Chile and
-        Japan. Always happy to grab a coffee in Mitaka or Santiago!
+        of wavefront frames. Outside the lab, I care deeply about building long-term astronomical
+        instrumentation bridges between Chile and Japan. Always happy to grab a coffee in Mitaka
+        or Santiago!
       </p>
     </div>
   </section>

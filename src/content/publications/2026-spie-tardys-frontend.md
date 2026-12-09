@@ -27,7 +27,7 @@ keywords:
   - "Opto-Mechanical Design"
   - "High-Resolution Spectroscopy"
 links:
-  paper: "https://doi.org/10.1117/12.3104617"
+  scix: "https://scixplorer.org/abs/10.1117/12.3104617"
   poster: "https://www.spiedigitallibrary.org/Proceedings/ViewPoster?urlId=10.1117%2F12.3104617"
 bibtex: |
   @inproceedings{marambio2026tardys_frontend,
@@ -40,7 +40,7 @@ bibtex: |
     month     = aug,
     publisher = {SPIE},
     doi       = {10.1117/12.3104617},
-    url       = {https://doi.org/10.1117/12.3104617}
+    url       = {https://scixplorer.org/abs/10.1117/12.3104617}
   }
 ---
 

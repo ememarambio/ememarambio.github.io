@@ -48,6 +48,17 @@ const { isHome = false } = Astro.props;
       </li>
       <li>
         <a
+          href={SITE.links.scix}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="SciX"
+          title={`SciX (orcid:"${SITE.links.orcidId}")`}
+        >
+          <Icon name="scix" size={18} />
+        </a>
+      </li>
+      <li>
+        <a
           href={SITE.links.scholar}
           target="_blank"
           rel="noopener noreferrer"
@@ -90,9 +101,16 @@ const { isHome = false } = Astro.props;
     </p>
 
     <p class="profile-affiliation">
-      <span class="inline-org inline-org--nowrap">
-        <img src="/images/logos/sokendai.png" alt="" class="inline-logo inline-logo--mono" />
-        <span>SOKENDAI · NAOJ</span>
+      <span class="profile-affiliation__orgs">
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/sokendai.png" alt="SOKENDAI logo" class="inline-logo inline-logo--mono" />
+          <span>SOKENDAI</span>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span class="inline-org inline-org--nowrap">
+          <img src="/images/logos/naoj.png" alt="NAOJ logo" class="inline-logo inline-logo--chip" />
+          <span>NAOJ</span>
+        </span>
       </span>
       <span class="profile-location">{SITE.location}</span>
     </p>
@@ -168,7 +186,7 @@ const { isHome = false } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.78rem;
     list-style: none;
     margin: 0.65rem 0 0;
     padding: 0;
@@ -216,10 +234,18 @@ const { isHome = false } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    font-size: 0.9rem;
+    gap: 0.24rem;
+    font-size: 0.88rem;
     color: var(--text);
-    margin: 0.7rem 0 0;
+    margin: 0.72rem 0 0;
+  }
+
+  .profile-affiliation__orgs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
   }
 
   .profile-location {

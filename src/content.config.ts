@@ -23,6 +23,7 @@ const publications = defineCollection({
     links: z
       .object({
         paper: z.string().url().optional(),
+        scix: z.string().url().optional(),
         pdf: z.string().url().optional(),
         arxiv: z.string().url().optional(),
         ads: z.string().url().optional(),
@@ -40,7 +41,7 @@ const projects = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     summary: z.string(),
-    status: z.enum(['Active', 'Prototype', 'Completed', 'Venture']),
+    status: z.enum(['Active', 'Prototype', 'Completed']),
     period: z.string(),
     affiliation: z.string(),
     order: z.number().default(10),
@@ -117,6 +118,7 @@ const timeline = defineCollection({
     location: z.string(),
     description: z.string(),
     logo: z.string().optional(),
+    logos: z.array(z.string()).default([]),
     url: z.string().url().optional(),
   }),
 });

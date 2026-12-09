@@ -24,7 +24,9 @@ metrics:
   - label: "Funding"
     value: "JST SPRING Fellowship"
 links:
-  - label: "SPIE 2026 Paper"
+  - label: "SPIE 2026 (SciX)"
+    url: "https://scixplorer.org/abs/10.1117/12.3101171"
+  - label: "Paper Details"
     url: "/publications/2026-spie-vit-shwfs"
   - label: "ULTIMATE-Subaru Project"
     url: "https://sites.google.com/naoj.org/ultimate-subaru/home"

@@ -10,8 +10,8 @@
   affiliation: "SOKENDAI / NAOJ"
   notes: "I benchmarked a custom Vision Transformer (with rotary positional embeddings, register tokens, and a cross-attention decoder) against a U-Net and a classical MAP linear reconstructor across 3.5 million open-loop Subaru-pupil simulation pairs spanning 8×8 to 32×32 subapertures."
   links:
-    - label: "Proceedings (DOI)"
-      url: "https://doi.org/10.1117/12.3101171"
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3101171"
     - label: "Paper Details"
       url: "/publications/2026-spie-vit-shwfs"
 
@@ -29,8 +29,8 @@
   links:
     - label: "View Poster"
       url: "https://www.spiedigitallibrary.org/Proceedings/ViewPoster?urlId=10.1117%2F12.3104617"
-    - label: "Proceedings (DOI)"
-      url: "https://doi.org/10.1117/12.3104617"
+    - label: "Proceedings (SciX)"
+      url: "https://scixplorer.org/abs/10.1117/12.3104617"
     - label: "Paper Details"
       url: "/publications/2026-spie-tardys-frontend"
 

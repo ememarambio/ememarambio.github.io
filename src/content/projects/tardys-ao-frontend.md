@@ -24,11 +24,13 @@ metrics:
   - label: "Wavefront Corrector"
     value: "64-actuator DM + Tip-Tilt"
 links:
-  - label: "SPIE 2026 Paper"
-    url: "/publications/2026-spie-tardys-frontend"
+  - label: "SPIE 2026 (SciX)"
+    url: "https://scixplorer.org/abs/10.1117/12.3104617"
   - label: "SPIE 2026 Poster"
     url: "https://www.spiedigitallibrary.org/Proceedings/ViewPoster?urlId=10.1117%2F12.3104617"
-  - label: "M.Sc. Thesis"
+  - label: "M.Sc. Thesis (Bibliotecas UC)"
+    url: "https://doi.org/10.7764/tesisUC/ING/107417"
+  - label: "Thesis Details"
     url: "/publications/2025-msc-thesis-tardys"
 ---
 

@@ -27,7 +27,7 @@ keywords:
   - "ULTIMATE-Subaru"
   - "Deep Learning"
 links:
-  paper: "https://doi.org/10.1117/12.3101171"
+  scix: "https://scixplorer.org/abs/10.1117/12.3101171"
 bibtex: |
   @inproceedings{marambio2026vit_shwfs,
     author    = {Matias Marambio-Jimenez and Yosuke Minowa and Yoshito Ono and Hajime Ogane and Shin Oya and Yusei Koyama and Masayuki Akiyama},
@@ -39,7 +39,7 @@ bibtex: |
     month     = aug,
     publisher = {SPIE},
     doi       = {10.1117/12.3101171},
-    url       = {https://doi.org/10.1117/12.3101171}
+    url       = {https://scixplorer.org/abs/10.1117/12.3101171}
   }
 ---
 

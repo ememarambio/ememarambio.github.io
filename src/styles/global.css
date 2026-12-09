@@ -383,6 +383,12 @@ p:last-child {
   mix-blend-mode: screen;
 }
 
+:root[data-theme='dark'] .inline-logo--chip {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.08em 0.24em;
+  border-radius: 3px;
+}
+
 /* Prose (Markdown detail pages) */
 .prose {
   font-size: var(--text-base);

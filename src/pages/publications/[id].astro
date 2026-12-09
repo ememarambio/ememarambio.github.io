@@ -54,9 +54,19 @@ function isSelf(author: string): boolean {
       </p>
 
       <div class="detail-actions">
+        {pub.links.scix && (
+          <a href={pub.links.scix} target="_blank" rel="noopener noreferrer" class="soft-pill">
+            View on SciX ↗
+          </a>
+        )}
         {pub.links.paper && (
           <a href={pub.links.paper} target="_blank" rel="noopener noreferrer" class="soft-pill">
-            {pub.category === 'thesis' ? 'Read Thesis PDF ↗' : 'Read Paper ↗'}
+            {pub.category === 'thesis' ? 'Bibliotecas UC (DOI) ↗' : 'Read Paper ↗'}
+          </a>
+        )}
+        {pub.links.pdf && (
+          <a href={pub.links.pdf} target="_blank" rel="noopener noreferrer" class="lowkey-btn">
+            Download PDF ↗
           </a>
         )}
         {pub.links.poster && (
@@ -87,6 +97,11 @@ function isSelf(author: string): boolean {
     </header>
 
     <section class="home-section">
+      <figure class="pub-hero-fig">
+        <img src={pub.image} alt={pub.imageAlt} class="pub-hero-fig__img" />
+        <figcaption class="pub-hero-fig__caption">{pub.imageAlt}</figcaption>
+      </figure>
+
       <h2>Abstract</h2>
       <p class="abstract-text">{pub.abstract}</p>
 
@@ -170,6 +185,27 @@ function isSelf(author: string): boolean {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+  }
+
+  .pub-hero-fig {
+    margin: 0 0 1.5rem;
+    max-width: 44rem;
+  }
+
+  .pub-hero-fig__img {
+    width: 100%;
+    max-height: 24rem;
+    object-fit: cover;
+    border-radius: 0.45rem;
+    border: 1px solid var(--rule);
+    background: var(--cream);
+  }
+
+  .pub-hero-fig__caption {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
   }
 
   .abstract-text {
