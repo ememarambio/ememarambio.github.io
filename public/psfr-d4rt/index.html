@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Figure 4 · D4RT Continuous (x, y, λ) Query Raycast</title>
+    <style>
+      /* Light Editorial (default) <-> Dark Observatory accessible theme tokens (>= 4.5:1 WCAG contrast) */
+      :root,
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --panel: #eff1f2;
+        --panel-alt: #f7f9fa;
+        --border: #c1c9ce;
+        --divider: #b5c4cb;
+        --ink: #19272e;
+        --navy: #193d51;
+        --muted: #49565c;
+        --spot: #48b0da;
+        --spot-text: #166587;
+        --spot-soft: #cdeaf5;
+        --dm: #cf7970;
+        --dm-text: #8f3e36;
+        --dm-soft: #f0cfc9;
+        --query: #f4d84f;
+        --query-text: #725810;
+        --query-soft: #fdf5cd;
+        --shadow: 0 2px 10px rgba(25, 39, 46, 0.06);
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1218;
+        --panel: #131f28;
+        --panel-alt: #182733;
+        --border: #2c404f;
+        --divider: #385163;
+        --ink: #ebf1f5;
+        --navy: #9ad5ee;
+        --muted: #a9bac6;
+        --spot: #5ac0ea;
+        --spot-text: #7cd2f5;
+        --spot-soft: rgba(72, 176, 218, 0.18);
+        --dm: #e58e85;
+        --dm-text: #f3a8a0;
+        --dm-soft: rgba(207, 121, 112, 0.2);
+        --query: #f4d84f;
+        --query-text: #f7e174;
+        --query-soft: rgba(244, 216, 79, 0.18);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+        font-size: 15px;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--bg);
+        border-bottom: 1.5px solid var(--navy);
+        box-shadow: var(--shadow);
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0.65rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .brand-title {
+        font-weight: 700;
+        font-size: 1.02rem;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      .sim-pill {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.14rem 0.5rem;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--navy);
+      }
+
+      .theme-btn {
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.32rem 0.7rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      .theme-btn:hover {
+        border-color: var(--navy);
+      }
+
+      .article-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+
+      .fig-section {
+        background: var(--panel-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.35rem;
+        box-shadow: var(--shadow);
+      }
+
+      .fig-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border-bottom: 1px solid var(--divider);
+        padding-bottom: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .fig-kicker {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--spot-text);
+      }
+
+      .fig-title {
+        margin: 0.15rem 0 0.25rem;
+        font-size: 1.2rem;
+        color: var(--ink);
+      }
+
+      .fig-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+        max-width: 82ch;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem 1rem;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 1rem;
+      }
+
+      .ctrl-group {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .ctrl-group label,
+      .ctrl-group span {
+        white-space: nowrap;
+      }
+
+      .ctrl-btn {
+        cursor: pointer;
+        white-space: nowrap;
+        padding: 0.28rem 0.65rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .ctrl-btn:hover {
+        border-color: var(--navy);
+      }
+
+      .ctrl-range {
+        accent-color: var(--spot);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .panel-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.7rem;
+        min-width: 0;
+      }
+
+      .panel-label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 0.4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .unit-tag {
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .square-img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        border-radius: 4px;
+        border: 1px solid var(--divider);
+        display: block;
+        image-rendering: pixelated;
+      }
+
+      .svg-chart {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .fov-pad {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: var(--panel);
+        border: 1px solid var(--divider);
+        border-radius: 6px;
+        cursor: crosshair;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .fov-axis-v {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--divider);
+        pointer-events: none;
+      }
+
+      .fov-axis-h {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--divider);
+        pointer-events: none;
+      }
+
+      .fov-ring {
+        position: absolute;
+        left: 14.3%;
+        top: 14.3%;
+        width: 71.4%;
+        height: 71.4%;
+        border: 1px dashed var(--divider);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .fov-marker {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: var(--query);
+        border: 2px solid var(--ink);
+        pointer-events: none;
+      }
+
+      .fov-corner-y {
+        position: absolute;
+        left: 6px;
+        top: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .fov-corner-x {
+        position: absolute;
+        right: 6px;
+        bottom: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .cbar-wrap {
+        margin-top: 0.4rem;
+      }
+
+      .cbar-inferno {
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #000004, #320a5e, #781c6d, #bc3754, #f3761b, #fcffa4);
+      }
+
+      .cbar-ylgnbu {
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #ffffd9, #c7e9b4, #41b6c4, #1d91c0, #081d58);
+      }
+
+      .cbar-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 0.12rem;
+      }
+
+      .gauge-bar {
+        margin: 0.7rem 0 0.45rem;
+        height: 24px;
+        border-radius: 999px;
+        overflow: hidden;
+        display: flex;
+        border: 1px solid var(--border);
+      }
+
+      .gauge-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 680px) {
+        .fig-section {
+          padding: 0.9rem;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <span class="brand-title">PSF-Reconstruction Transformer</span>
+          <span class="sim-pill">Simulator: SPECULA (Subaru 7.92 m)</span>
+        </div>
+        <button id="theme-btn" class="theme-btn" type="button">Dark Observatory</button>
+      </div>
+    </header>
+
+    <main class="article-shell">
+      <div id="status-box" class="panel-box">Loading Figure 4 D4RT raycast data…</div>
+
+      <section id="fig04" class="fig-section hidden">
+        <div class="fig-header">
+          <div>
+            <div class="fig-kicker">Figure 4 · Continuous Field &amp; Chromatic Querying</div>
+            <h1 class="fig-title">D4RT Continuous (x, y, λ) Query Raycast &amp; Spot-vs-DM Attention Gauge</h1>
+            <p class="fig-desc">
+              Click or drag anywhere across the <code>[-10.5″, +10.5″]²</code> science FoV and sweep wavelength
+              <code>1250 → 2200 nm</code>: angular pixel scale expands as <code>0.5 λ/D</code>
+              (<code id="desc-mas">16.27 mas/px</code>) while optical MTF respects the diffraction cutoff
+              <code>u = D/λ</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="ctrl-group" style="flex: 1; min-width: 240px">
+            <label for="f04-wl">Wavelength λ:</label>
+            <input
+              id="f04-wl"
+              class="ctrl-range"
+              type="range"
+              min="1250"
+              max="2200"
+              step="10"
+              value="1250"
+              style="flex: 1"
+            />
+            <span id="wl-readout">1250 nm (16.3 mas/px)</span>
+          </div>
+          <div class="ctrl-group">
+            <span>Presets:</span>
+            <button id="preset-j" class="ctrl-btn" type="button">On-Axis J</button>
+            <button id="preset-h" class="ctrl-btn" type="button">Mid-FoV H</button>
+            <button id="preset-k" class="ctrl-btn" type="button">Corner K</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 0.9rem">
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Interactive FoV Pad (Click / Drag)</span>
+              <span id="coord-tag" class="unit-tag">(+5.3″, +3.5″)</span>
+            </div>
+            <div id="fov-pad" class="fov-pad">
+              <div class="fov-axis-v"></div>
+              <div class="fov-axis-h"></div>
+              <div class="fov-ring"></div>
+              <div id="fov-marker" class="fov-marker"></div>
+              <span class="fov-corner-y">+y (+10.5″)</span>
+              <span class="fov-corner-x">+x (+10.5″)</span>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Decoded PSF Stamp (64×64 crop)</span>
+              <span id="stamp-tag" class="unit-tag">±0.52″</span>
+            </div>
+            <canvas id="psf-canvas" class="square-img" aria-label="Continuous query PSF stamp (+y up)"></canvas>
+            <div class="cbar-wrap">
+              <div class="cbar-inferno"></div>
+              <div class="cbar-labels">
+                <span>−4.0</span>
+                <span>log₁₀(I / I<sub>max</sub>)</span>
+                <span>0.0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Pupil Key Attention (Q → K)</span>
+              <span class="unit-tag">32×32 Subaps</span>
+            </div>
+            <canvas id="attn-canvas" class="square-img" aria-label="Query-sliced pupil attention (+y up)"></canvas>
+            <div class="cbar-wrap">
+              <div class="cbar-ylgnbu"></div>
+              <div class="cbar-labels">
+                <span>0.0</span>
+                <span>Peak-Normalized Attn</span>
+                <span>1.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Spot-vs-DM Key Attention Gauge</span>
+              <span class="unit-tag">Softmax Mass = 100%</span>
+            </div>
+            <div class="gauge-bar">
+              <div id="gauge-spot" style="background: var(--spot)" title="Subaperture Spot Keys"></div>
+              <div id="gauge-dm" style="background: var(--dm)" title="Applied DM Command Keys"></div>
+            </div>
+            <div class="gauge-labels">
+              <span id="gauge-spot-text" style="color: var(--spot-text)">SHWFS Spots: —</span>
+              <span id="gauge-dm-text" style="color: var(--dm-text)">Applied DM: —</span>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Radial Profile log₁₀ I(r)</span>
+              <span class="unit-tag">r in λ/D</span>
+            </div>
+            <svg viewBox="0 0 340 156" class="svg-chart" role="img" aria-label="Query radial profile">
+              <line id="rad-core" y1="12" y2="130" stroke="var(--muted)" stroke-dasharray="2,2"></line>
+              <line id="rad-nyq" y1="12" y2="130" stroke="var(--navy)" stroke-dasharray="4,3"></line>
+              <path id="rad-path" fill="none" stroke="var(--spot)" stroke-width="2.1"></path>
+              <text id="rad-lbl-1" x="6" font-size="10" fill="var(--muted)">−1.5</text>
+              <text id="rad-lbl-3" x="6" font-size="10" fill="var(--muted)">−3.5</text>
+              <text id="rad-lbl-5" x="6" font-size="10" fill="var(--muted)">−5.2</text>
+              <text x="40" y="150" font-size="10" fill="var(--muted)">Radius r (2.44 Core · 16.0 Nyq · 32 λ/D)</text>
+            </svg>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-label">
+              <span>Optical MTF &amp; Diffraction Cutoff</span>
+              <span class="unit-tag">u / (D/λ)</span>
+            </div>
+            <svg viewBox="0 0 340 156" class="svg-chart" role="img" aria-label="Query optical MTF">
+              <line id="mtf-cutoff" y1="12" y2="130" stroke="var(--navy)" stroke-dasharray="3,2"></line>
+              <path id="mtf-path" fill="none" stroke="var(--dm)" stroke-width="2.1"></path>
+              <text id="mtf-lbl-top" x="8" font-size="10" fill="var(--muted)">0.45</text>
+              <text id="mtf-lbl-mid" x="8" font-size="10" fill="var(--muted)">0.25</text>
+              <text id="mtf-lbl-bot" x="8" font-size="10" fill="var(--muted)">0.00</text>
+              <text x="40" y="150" font-size="10" fill="var(--muted)">Spatial Freq u / (D/λ) · Cutoff at 1.0</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      const OPTICAL_GEOMETRY = {
+        pixel_scale_j_mas: 16.272628275679352,
+        phase_ref_wavelength_nm: 1250.0,
+      };
+
+      const INFERNO_STOPS = [
+        [0.0, [0, 0, 4]],
+        [0.2, [50, 10, 94]],
+        [0.4, [120, 28, 109]],
+        [0.6, [188, 55, 84]],
+        [0.8, [243, 118, 27]],
+        [1.0, [252, 255, 164]],
+      ];
+
+      const YLGNBU_STOPS = [
+        [0.0, [255, 255, 217]],
+        [0.25, [199, 233, 180]],
+        [0.5, [65, 182, 196]],
+        [0.75, [29, 145, 192]],
+        [1.0, [8, 29, 88]],
+      ];
+
+      function evalStops(stops, t) {
+        const c = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const [t0, rgb0] = stops[i];
+          const [t1, rgb1] = stops[i + 1];
+          if (c <= t1) {
+            const u = (c - t0) / Math.max(1e-9, t1 - t0);
+            return [
+              Math.round(rgb0[0] + u * (rgb1[0] - rgb0[0])),
+              Math.round(rgb0[1] + u * (rgb1[1] - rgb0[1])),
+              Math.round(rgb0[2] + u * (rgb1[2] - rgb0[2])),
+            ];
+          }
+        }
+        return stops[stops.length - 1][1];
+      }
+
+      const infernoRgb = (t) => evalStops(INFERNO_STOPS, t);
+      const ylgnbuRgb = (t) => evalStops(YLGNBU_STOPS, t);
+
+      function drawArrayPlusYUp(canvas, arr2d, vmin, vmax, colorFn) {
+        if (!canvas || !arr2d || !arr2d.length) return;
+        const h = arr2d.length;
+        const w = arr2d[0].length;
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        const img = ctx.createImageData(w, h);
+        const span = Math.max(1e-9, vmax - vmin);
+        for (let r = 0; r < h; r++) {
+          const screenRow = h - 1 - r;
+          const rowVals = arr2d[r];
+          for (let c = 0; c < w; c++) {
+            const [red, green, blue] = colorFn((rowVals[c] - vmin) / span);
+            const off = (screenRow * w + c) * 4;
+            img.data[off] = red;
+            img.data[off + 1] = green;
+            img.data[off + 2] = blue;
+            img.data[off + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      function bracketAxis(gridVals, target) {
+        const n = gridVals.length;
+        if (target <= gridVals[0]) return [0, 0, 0];
+        if (target >= gridVals[n - 1]) return [n - 1, n - 1, 0];
+        for (let i = 0; i < n - 1; i++) {
+          if (target <= gridVals[i + 1]) {
+            const alpha = (target - gridVals[i]) / Math.max(1e-9, gridVals[i + 1] - gridVals[i]);
+            return [i, i + 1, alpha];
+          }
+        }
+        return [n - 1, n - 1, 0];
+      }
+
+      function trilinearRaycast(fig04Data, xArcsec, yArcsec, wlNm) {
+        const [ix0, ix1, ax] = bracketAxis(fig04Data.grid_xy_arcsec, xArcsec);
+        const [iy0, iy1, ay] = bracketAxis(fig04Data.grid_xy_arcsec, yArcsec);
+        const [iw0, iw1, aw] = bracketAxis(fig04Data.grid_wavelengths_nm, wlNm);
+
+        const corners = [
+          [iy0, ix0, iw0, (1 - ay) * (1 - ax) * (1 - aw)],
+          [iy0, ix0, iw1, (1 - ay) * (1 - ax) * aw],
+          [iy0, ix1, iw0, (1 - ay) * ax * (1 - aw)],
+          [iy0, ix1, iw1, (1 - ay) * ax * aw],
+          [iy1, ix0, iw0, ay * (1 - ax) * (1 - aw)],
+          [iy1, ix0, iw1, ay * (1 - ax) * aw],
+          [iy1, ix1, iw0, ay * ax * (1 - aw)],
+          [iy1, ix1, iw1, ay * ax * aw],
+        ];
+
+        const interpScalar = (cube) => {
+          let acc = 0;
+          for (const [iy, ix, iw, wt] of corners) {
+            if (wt > 0) acc += wt * cube[iy][ix][iw];
+          }
+          return acc;
+        };
+
+        const interp1D = (cube) => {
+          const len = cube[0][0][0].length;
+          const out = new Array(len).fill(0);
+          for (const [iy, ix, iw, wt] of corners) {
+            if (wt <= 0) continue;
+            const vec = cube[iy][ix][iw];
+            for (let k = 0; k < len; k++) out[k] += wt * vec[k];
+          }
+          return out;
+        };
+
+        const interp2D = (cube) => {
+          const h = cube[0][0][0].length;
+          const w = cube[0][0][0][0].length;
+          const out = Array.from({ length: h }, () => new Array(w).fill(0));
+          for (const [iy, ix, iw, wt] of corners) {
+            if (wt <= 0) continue;
+            const mat = cube[iy][ix][iw];
+            for (let r = 0; r < h; r++) {
+              for (let c = 0; c < w; c++) {
+                out[r][c] += wt * mat[r][c];
+              }
+            }
+          }
+          return out;
+        };
+
+        return {
+          psfLog10: interp2D(fig04Data.grid_psf_log10),
+          pupilAttn: interp2D(fig04Data.grid_pupil_attn),
+          spotFraction: interpScalar(fig04Data.grid_spot_fraction),
+          dmFraction: interpScalar(fig04Data.grid_dm_fraction),
+          radialLog10: interp1D(fig04Data.grid_radial_log10),
+          mtfPred: interp1D(fig04Data.grid_mtf_pred),
+        };
+      }
+
+      // Theme toggle
+      let theme = "light";
+      const themeBtn = document.getElementById("theme-btn");
+      themeBtn.addEventListener("click", () => {
+        theme = theme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "light" ? "Dark Observatory" : "Light Editorial";
+      });
+
+      // SVG static geometry
+      const W = 340;
+      const H = 156;
+      const PAD_L = 40;
+      const PAD_R = 12;
+      const PAD_T = 12;
+      const PAD_B = 26;
+      const U_MAX = 1.3;
+      const sxR = (r) => PAD_L + (Math.min(32, r) / 32) * (W - PAD_L - PAD_R);
+      const syR = (v) => PAD_T + ((-1.0 - Math.max(-5.6, Math.min(-1.0, v))) / 4.6) * (H - PAD_T - PAD_B);
+      const sxU = (u) => PAD_L + (Math.min(U_MAX, u) / U_MAX) * (W - PAD_L - PAD_R);
+      const syU = (v) => PAD_T + ((0.5 - Math.max(0, Math.min(0.5, v))) / 0.5) * (H - PAD_T - PAD_B);
+
+      document.getElementById("rad-core").setAttribute("x1", sxR(2.44));
+      document.getElementById("rad-core").setAttribute("x2", sxR(2.44));
+      document.getElementById("rad-nyq").setAttribute("x1", sxR(16.0));
+      document.getElementById("rad-nyq").setAttribute("x2", sxR(16.0));
+      document.getElementById("rad-lbl-1").setAttribute("y", syR(-1.5) + 3);
+      document.getElementById("rad-lbl-3").setAttribute("y", syR(-3.5) + 3);
+      document.getElementById("rad-lbl-5").setAttribute("y", syR(-5.2) + 3);
+
+      document.getElementById("mtf-cutoff").setAttribute("x1", sxU(1.0));
+      document.getElementById("mtf-cutoff").setAttribute("x2", sxU(1.0));
+      document.getElementById("mtf-lbl-top").setAttribute("y", syU(0.45) + 3);
+      document.getElementById("mtf-lbl-mid").setAttribute("y", syU(0.25) + 3);
+      document.getElementById("mtf-lbl-bot").setAttribute("y", syU(0.0) + 3);
+
+      // State & DOM refs
+      let fig04Data = null;
+      let qx = 5.25;
+      let qy = 3.5;
+      let qLambda = 1250;
+      let dragging = false;
+
+      const statusBox = document.getElementById("status-box");
+      const figSection = document.getElementById("fig04");
+      const wlSlider = document.getElementById("f04-wl");
+      const wlReadout = document.getElementById("wl-readout");
+      const descMas = document.getElementById("desc-mas");
+      const coordTag = document.getElementById("coord-tag");
+      const stampTag = document.getElementById("stamp-tag");
+      const fovPad = document.getElementById("fov-pad");
+      const fovMarker = document.getElementById("fov-marker");
+      const psfCanvas = document.getElementById("psf-canvas");
+      const attnCanvas = document.getElementById("attn-canvas");
+      const gaugeSpot = document.getElementById("gauge-spot");
+      const gaugeDm = document.getElementById("gauge-dm");
+      const gaugeSpotText = document.getElementById("gauge-spot-text");
+      const gaugeDmText = document.getElementById("gauge-dm-text");
+      const radPathEl = document.getElementById("rad-path");
+      const mtfPathEl = document.getElementById("mtf-path");
+
+      function render() {
+        if (!fig04Data) return;
+        const masPerPx =
+          OPTICAL_GEOMETRY.pixel_scale_j_mas * (qLambda / OPTICAL_GEOMETRY.phase_ref_wavelength_nm);
+        const rc = trilinearRaycast(fig04Data, qx, qy, qLambda);
+
+        descMas.textContent = `${masPerPx.toFixed(2)} mas/px`;
+        wlSlider.value = String(qLambda);
+        wlReadout.textContent = `${qLambda} nm (${masPerPx.toFixed(1)} mas/px)`;
+        coordTag.textContent = `(${qx >= 0 ? "+" : ""}${qx.toFixed(1)}″, ${qy >= 0 ? "+" : ""}${qy.toFixed(1)}″)`;
+        stampTag.textContent = `±${((32 * masPerPx) / 1000).toFixed(2)}″`;
+
+        fovMarker.style.left = `${((qx + 10.5) / 21.0) * 100}%`;
+        fovMarker.style.top = `${((10.5 - qy) / 21.0) * 100}%`;
+
+        drawArrayPlusYUp(psfCanvas, rc.psfLog10, -4.0, 0.0, infernoRgb);
+        let maxA = 1e-9;
+        for (const row of rc.pupilAttn) {
+          for (const v of row) if (v > maxA) maxA = v;
+        }
+        drawArrayPlusYUp(attnCanvas, rc.pupilAttn, 0.0, maxA, ylgnbuRgb);
+
+        const spotPct = (100 * rc.spotFraction).toFixed(1);
+        const dmPct = (100 * rc.dmFraction).toFixed(1);
+        gaugeSpot.style.width = `${spotPct}%`;
+        gaugeDm.style.width = `${dmPct}%`;
+        gaugeSpotText.textContent = `SHWFS Spots: ${spotPct}%`;
+        gaugeDmText.textContent = `Applied DM: ${dmPct}%`;
+
+        const radPath = fig04Data.radial_centers_lam_d
+          .map((r, i) => (r <= 32 ? `${i === 0 ? "M" : "L"}${sxR(r).toFixed(1)},${syR(rc.radialLog10[i]).toFixed(1)}` : ""))
+          .filter(Boolean)
+          .join(" ");
+        radPathEl.setAttribute("d", radPath);
+
+        const mtfPath = fig04Data.mtf_centers_u_norm
+          .map((u, i) => (u <= U_MAX ? `${i === 0 ? "M" : "L"}${sxU(u).toFixed(1)},${syU(rc.mtfPred[i]).toFixed(1)}` : ""))
+          .filter(Boolean)
+          .join(" ");
+        mtfPathEl.setAttribute("d", mtfPath);
+      }
+
+      function updateFromPointer(evt) {
+        const rect = fovPad.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (evt.clientX - rect.left) / Math.max(1, rect.width)));
+        const ny = Math.max(0, Math.min(1, (evt.clientY - rect.top) / Math.max(1, rect.height)));
+        qx = Number(((nx * 2 - 1) * 10.5).toFixed(2));
+        qy = Number(((1 - ny * 2) * 10.5).toFixed(2));
+        render();
+      }
+
+      fovPad.addEventListener("pointerdown", (evt) => {
+        dragging = true;
+        if (fovPad.setPointerCapture) fovPad.setPointerCapture(evt.pointerId);
+        updateFromPointer(evt);
+      });
+      fovPad.addEventListener("pointermove", (evt) => {
+        if (dragging) updateFromPointer(evt);
+      });
+      fovPad.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+      fovPad.addEventListener("pointercancel", () => {
+        dragging = false;
+      });
+
+      wlSlider.addEventListener("input", () => {
+        qLambda = Number(wlSlider.value);
+        render();
+      });
+
+      document.getElementById("preset-j").addEventListener("click", () => {
+        qx = 0;
+        qy = 0;
+        qLambda = 1250;
+        render();
+      });
+      document.getElementById("preset-h").addEventListener("click", () => {
+        qx = 7.5;
+        qy = 5.25;
+        qLambda = 1650;
+        render();
+      });
+      document.getElementById("preset-k").addEventListener("click", () => {
+        qx = -10.5;
+        qy = 10.5;
+        qLambda = 2200;
+        render();
+      });
+
+      async function init() {
+        try {
+          const res = await fetch("./fig04.json");
+          if (!res.ok) throw new Error(`Failed to load fig04.json (HTTP ${res.status})`);
+          fig04Data = await res.json();
+          statusBox.classList.add("hidden");
+          figSection.classList.remove("hidden");
+          render();
+        } catch (err) {
+          statusBox.style.borderColor = "var(--dm)";
+          statusBox.textContent = `Could not load Figure 4 data: ${err instanceof Error ? err.message : String(err)}`;
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
